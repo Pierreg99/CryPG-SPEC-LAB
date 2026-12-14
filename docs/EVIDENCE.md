@@ -1,6 +1,10 @@
 # Evidence / Nachweise
-- 29/29 deterministic core checks passed in the orchestration JavaScript isolate, using the same function bodies serialized into src/core.mjs. The same check suite is included as Node tests.
-- Node module loading, CLI, browser UI and GitHub Actions: NOT_RUN at authoring time; CI required. Source-level milestones are not accepted releases.
-- No paid AI API calls, no deployment, no automatic merge.
-- 35 of 100 roadmap entries have implemented source/documentation; 65 open. Scope is deliberately limited to foundation.
-- Checks: valid object; missing required; unknown enum; extra property; prototype property not required; unsupported keyword fails closed; invalid schema constraints; unicode length; nested array; spec valid; duplicate requirement rejected; registry immutable; registry copy isolation; compatibility change; openapi valid subset; openapi missing response; asyncapi valid subset; asyncapi missing channels; mcp tool input; mcp duplicate tool; authorization denied; authorization allowed; authorized malformed request denied; type generation; generator injection rejected; finite model counterexample; finite model cycle; finite model limit; offline draft requires review.
+## Foundation commit 6a488933e07e3be52a862087e5641a960e6dd888
+- Push CI [49402410964](https://github.com/Pierreg99/CryPG-SPEC-LAB/actions/runs/49402410964): success; job logs confirm 29/29 Node tests, syntax checks and 7 CLI smoke commands.
+- PR CI [49402412631](https://github.com/Pierreg99/CryPG-SPEC-LAB/actions/runs/49402412631): success.
+- V in roadmap denotes previously verified foundation scope, not full standard compliance or current-commit acceptance.
+## Wave 2
+- 29 previously verified roadmap entries, 32 implemented source/doc entries pending specific acceptance, 39 open.
+- Added regression, SQLite persistence, migration, local-reference, hardware profile, provider, traceability and negative CLI tests; Rust/WASM build/test job configured.
+- Current-commit CI results: pending at authoring; see PR conversation for evidence tied to exact head. Browser, TLC/Alloy engine execution, physical device and production acceptance NOT_RUN.
+- No paid AI calls or automatic merge. The external adapter's declared cost ceiling is not verified against a real provider.

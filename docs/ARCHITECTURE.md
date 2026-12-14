@@ -14,3 +14,6 @@ DE: Der portable Kern ist gemeinsam für CLI und Studio nutzbar. Externe Referen
 
 ## Next architecture decision
 Keep core portable; evaluate full standards validators, persistent registry and formal tool adapters separately. Rust/WASM and React/Tauri remain candidates, not implemented architecture.
+
+## Wave 2 / Etappe 2
+[ADR-001](ADR-001.md) supersedes the earlier in-memory-only scope. SQLite is local; standards.mjs extends the subset with local pointer resolution and structural checks. domain.mjs checks declared data models and hardware profiles; provider.mjs gates trusted adapters; trace.mjs computes dependency order. Native/WASM bitmask prototype and external formal adapters are isolated. Full standards conformance, network services, browser acceptance and external checker proofs remain separate gates.

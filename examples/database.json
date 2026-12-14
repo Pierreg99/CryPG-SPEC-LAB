@@ -1,0 +1,20 @@
+{
+  "tables": [
+    {
+      "name": "specs",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "primary": true
+        },
+        {
+          "name": "payload",
+          "type": "TEXT",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

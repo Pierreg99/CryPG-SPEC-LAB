@@ -1,0 +1,12 @@
+{
+  "id": "sample-arm64",
+  "architecture": "arm64",
+  "cpuCores": 8,
+  "memoryMiB": 4096,
+  "gpu": "example-gpu",
+  "apis": [
+    "vulkan",
+    "opengl"
+  ],
+  "embedded": false
+}

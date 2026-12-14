@@ -46,7 +46,7 @@ function verifySpec(spec){
  if(!Array.isArray(spec.requirements)||!spec.requirements.length)throw Error("Requirements required");
  const seen=new Set();
  for(const r of spec.requirements){if(!record(r)||typeof r.id!=="string"||!/^[A-Z][A-Z0-9-]{0,63}$/.test(r.id)||seen.has(r.id)||typeof r.text!=="string"||!r.text.trim()||typeof r.acceptance!=="string"||!r.acceptance.trim())throw Error("Invalid or duplicate requirement");seen.add(r.id)}
- if(spec.schema)assertSchema(spec.schema);
+ if(own(spec,"schema"))assertSchema(spec.schema);
  return spec;
 }
 
@@ -109,7 +109,7 @@ function generateType(schema,name="Contract"){
  assertSchema(schema);
  if(!/^[A-Z][A-Za-z0-9_]*$/.test(name))throw Error("Invalid type name");
  function type(s){
-  if(s.enum)return s.enum.map(x=>JSON.stringify(x)).join(" | ");
+  if(s.enum)return s.enum.filter(x=>validate(s,x).valid).map(x=>JSON.stringify(x)).join(" | ")||"never";
   if(s.type==="object"){const req=new Set(s.required??[]);if([...req].some(k=>!own(s.properties??{},k)))throw Error("Cannot generate unknown required property");return "{ "+Object.entries(s.properties??{}).map(([k,v])=>JSON.stringify(k)+(req.has(k)?"":"?")+": "+type(v)+";").join(" ")+(s.additionalProperties===false?"":" [key: string]: unknown;")+" }"}
   if(s.type==="array")return "Array<"+(s.items?type(s.items):"unknown")+">";
   if(s.type==="integer")return "number";

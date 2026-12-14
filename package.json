@@ -1,18 +1,26 @@
 {
   "name": "crypg-spec-lab",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13.0"
   },
   "bin": {
     "crypg-spec": "./src/cli.mjs"
   },
-  "exports": "./src/core.mjs",
+  "exports": {
+    ".": "./src/core.mjs",
+    "./standards": "./src/standards.mjs",
+    "./registry": "./src/persistent.mjs",
+    "./domain": "./src/domain.mjs",
+    "./provider": "./src/provider.mjs",
+    "./trace": "./src/trace.mjs",
+    "./formal": "./src/formal-adapters.mjs"
+  },
   "scripts": {
     "test": "node --test",
-    "check": "node --check src/core.mjs && node --check src/cli.mjs && node --check studio/app.mjs",
+    "check": "node scripts/check.mjs",
     "spec": "node src/cli.mjs"
   }
 }
