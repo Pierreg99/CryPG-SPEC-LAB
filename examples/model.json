@@ -1,0 +1,24 @@
+{
+  "states": [
+    "draft",
+    "review",
+    "approved",
+    "rejected"
+  ],
+  "initial": "draft",
+  "transitions": [
+    [
+      "draft",
+      "review"
+    ],
+    [
+      "review",
+      "approved"
+    ],
+    [
+      "review",
+      "rejected"
+    ]
+  ],
+  "forbidden": []
+}

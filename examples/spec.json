@@ -1,0 +1,32 @@
+{
+  "id": "example",
+  "version": "1.0.0",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Reject unknown roles",
+      "acceptance": "Unauthorized caller denied"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "read",
+          "write"
+        ]
+      }
+    },
+    "required": [
+      "name",
+      "mode"
+    ],
+    "additionalProperties": false
+  }
+}

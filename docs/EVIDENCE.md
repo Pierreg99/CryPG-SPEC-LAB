@@ -1,0 +1,6 @@
+# Evidence / Nachweise
+- 29/29 deterministic core checks passed in the orchestration JavaScript isolate, using the same function bodies serialized into src/core.mjs. The same check suite is included as Node tests.
+- Node module loading, CLI, browser UI and GitHub Actions: NOT_RUN at authoring time; CI required. Source-level milestones are not accepted releases.
+- No paid AI API calls, no deployment, no automatic merge.
+- 35 of 100 roadmap entries have implemented source/documentation; 65 open. Scope is deliberately limited to foundation.
+- Checks: valid object; missing required; unknown enum; extra property; prototype property not required; unsupported keyword fails closed; invalid schema constraints; unicode length; nested array; spec valid; duplicate requirement rejected; registry immutable; registry copy isolation; compatibility change; openapi valid subset; openapi missing response; asyncapi valid subset; asyncapi missing channels; mcp tool input; mcp duplicate tool; authorization denied; authorization allowed; authorized malformed request denied; type generation; generator injection rejected; finite model counterexample; finite model cycle; finite model limit; offline draft requires review.

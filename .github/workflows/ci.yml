@@ -1,0 +1,31 @@
+name: Specification CI
+on:
+  push:
+    branches: [main, 'astra/**']
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: spec-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run check
+      - run: npm test
+      - run: |
+          node src/cli.mjs spec examples/spec.json
+          node src/cli.mjs validate examples/spec.json examples/input.json
+          node src/cli.mjs inspect openapi examples/openapi.json
+          node src/cli.mjs inspect asyncapi examples/asyncapi.json
+          node src/cli.mjs inspect mcp examples/mcp.json
+          node src/cli.mjs model examples/model.json
+          node src/cli.mjs generate examples/spec.json

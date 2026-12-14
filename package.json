@@ -1,0 +1,18 @@
+{
+  "name": "crypg-spec-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "crypg-spec": "./src/cli.mjs"
+  },
+  "exports": "./src/core.mjs",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/core.mjs && node --check src/cli.mjs && node --check studio/app.mjs",
+    "spec": "node src/cli.mjs"
+  }
+}
