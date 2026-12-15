@@ -38,7 +38,7 @@ def reject_constant(value):
 def load_json(path):
     return json.loads(read(path), object_pairs_hook=pairs, parse_constant=reject_constant)
 
-def local_refs(node, depth=0, count=None):
+def local_refs(node, depth=0, count=None, forbid_ids=False):
     if count is None:
         count = [0]
     count[0] += 1
@@ -46,6 +46,8 @@ def local_refs(node, depth=0, count=None):
         raise ValueError("Document complexity limit")
     if isinstance(node, dict):
         for key, value in node.items():
+            if forbid_ids and key == "$id":
+                raise ValueError("OpenAPI schema base URI overrides are disabled")
             if key in ("$ref", "$dynamicRef", "$recursiveRef"):
                 if not isinstance(value, str) or not value.startswith("#"):
                     raise ValueError("Only same-document references are allowed")
@@ -60,10 +62,10 @@ def local_refs(node, depth=0, count=None):
                 "https://json-schema.org/draft/2020-12/schema",
             ):
                 raise ValueError("Unsupported OpenAPI schema dialect")
-            local_refs(value, depth + 1, count)
+            local_refs(value, depth + 1, count, forbid_ids)
     elif isinstance(node, list):
         for value in node:
-            local_refs(value, depth + 1, count)
+            local_refs(value, depth + 1, count, forbid_ids)
 
 def schema2020(schema, instance):
     local_refs(schema)
@@ -74,7 +76,7 @@ def schema2020(schema, instance):
             "scope": "Draft 2020-12; format annotations; local references only"}
 
 def openapi(doc):
-    local_refs(doc)
+    local_refs(doc, forbid_ids=True)
     validate_openapi(doc)
     return {"valid": True, "scope": "OpenAPI document validation; local references only"}
 

@@ -32,6 +32,8 @@ class StandardsTests(unittest.TestCase):
             openapi(doc)
         with self.assertRaises(ValueError):
             openapi({"$ref":"file:///etc/passwd"})
+        with self.assertRaises(ValueError):
+            openapi({"components":{"schemas":{"x":{"$id":"https://example.invalid/x","$ref":"#"}}}})
     def test_graphql(self):
         self.assertTrue(graphql_contract("type Query { name: String! }","{ name }")["valid"])
         self.assertFalse(graphql_contract("type Query { name: String! }","{ missing }")["valid"])
