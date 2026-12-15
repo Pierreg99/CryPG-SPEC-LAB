@@ -1,10 +1,13 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import * as monaco from 'monaco-editor';
+import EditorWorker from 'monaco-editor/editor/common/services/editorWebWorkerMain.js?worker';
+import JsonWorker from 'monaco-editor/languages/features/json/json.worker.js?worker';
 import {validateLocalSchema,inspectExtended,resolveLocalSchema} from '../../src/standards.mjs';
 import {generateType} from '../../src/core.mjs';
 import './style.css';
-// Monaco >=0.56 public entry point supplies bundled default workers.
+// Bundle explicit module workers; avoid relative imports inside inline data URLs.
+self.MonacoEnvironment={getWorker(_id,label){return label==='json'?new JsonWorker():new EditorWorker()}};
 const defaults={schema:JSON.stringify({type:'object',properties:{name:{type:'string',minLength:1}},required:['name'],additionalProperties:false},null,2),input:'{\n  "name": "CryPG"\n}'};
 function Editor({label,initial,handle,id}){
  const host=useRef(null);
