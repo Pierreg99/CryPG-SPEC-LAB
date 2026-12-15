@@ -50,3 +50,10 @@ Use the Quickstart in README. Full standards courses, formal languages, hardware
 | 33 Supply chain | Compare TLC publisher SHA-1 and pinned SHA-256 | Prüfsummen vergleichen; Vertrauensgrenzen dokumentieren |
 | 34 Native ABI | Compile C consumer against Rust shared library | C-Programm gegen native Rust-Bibliothek linken |
 | 35 Frontend maintenance | Replace private Monaco imports; audit and browser smoke | Öffentliche Schnittstelle, Audit und Browsertests prüfen |
+
+## Wave 05 / Lokale Protokollintegration
+| Module | EN exercise | DE Übung |
+|---|---|---|
+| 36 MCP stdio | Run subprocess discovery/list/echo test; send unsupported version | Discovery, Liste, Echo und falsche Version prüfen |
+| 37 AsyncAPI links | Break operation channel/message reference; inspect rejection | Kanal-/Nachrichtenreferenz absichtlich ungültig machen |
+| 38 Bounded transport | Send malformed, duplicate or oversized frame | Fehlerhafte, doppelte und zu große Nachrichten prüfen |

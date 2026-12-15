@@ -13,3 +13,5 @@
 See [Wave 03](WAVE-03.md). Prior Wave 2 results are in [PR evidence](https://github.com/Pierreg99/CryPG-SPEC-LAB/pull/1#issuecomment-7715284746). New CI acceptance pending at authoring; only exact-commit job logs count.
 ## Wave 04
 [Detailed audit and source pins](WAVE-04.md). Baseline run 49450228889 retained all 61 Node, 9 Python, 6 Rust, 5 WASM checks and actual TLC/Alloy execution. Studio build failed on private Monaco imports. New source changes require exact-head CI.
+## Wave 05
+[Wave 04 closure and Wave 05 scope](WAVE-05.md). Browser and native/formal jobs of a2b7163 passed. New protocol integration tests require new-head CI.

@@ -19,7 +19,7 @@ From explicit requirements to reproducible evidence. / Von Anforderungen zu übe
 
 | Verified previously | Source implemented | Open |
 |---:|---:|---:|
-| 51/100 | 19/100 | 30/100 |
+| 55/100 | 17/100 | 28/100 |
 
 V is prior verified scope, I is source/documentation pending acceptance, O is open. Current results: [PR #1](https://github.com/Pierreg99/CryPG-SPEC-LAB/pull/1). No production release.
 
@@ -101,3 +101,5 @@ JSON Schema, OpenAPI, AsyncAPI and MCP remain limited subset/structural checks, 
 ## Wave 04 — Protocol and supply-chain lab
 [Wave 04 evidence](docs/WAVE-04.md) · [Official schema pins](standards/schema-sources.json) · [C ABI](rust/include/spec_lab.h) · [Python version lock](standards/requirements.lock.txt). Full normative conformance and release remain evidence-gated.
 Wave 04 npm replay: [committed lock](studio-next/package-lock.json) · [CI evidence](docs/WAVE-04.md).
+## Wave 05
+[Verified Wave 04 closure and new local protocol runtime](docs/WAVE-05.md) · [MCP stdio](standards/mcp_stdio.py) · [AsyncAPI semantic links](standards/asyncapi_semantics.py).

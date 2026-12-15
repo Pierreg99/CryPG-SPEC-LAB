@@ -1,5 +1,5 @@
 # 100 phases / 100 Phasen
-Priority: core and contract safety before integration; verification before release. I = implemented source or document (not necessarily accepted), O = open. V = previously verified for the named scope in Waves 1–3; Wave 4 acceptance is recorded separately. I may mean a partial implementation (e.g. normative validation only for JSON Schema/OpenAPI, not all standards). Adapter source is not proof of external-tool execution. See EVIDENCE for executed checks.
+Priority: core and contract safety before integration; verification before release. I = implemented source or document (not necessarily accepted), O = open. V = previously verified for the named scope in Waves 1–4; Wave 5 acceptance is recorded separately. I may mean a partial implementation (e.g. normative validation only for JSON Schema/OpenAPI, not all standards). Adapter source is not proof of external-tool execution. See EVIDENCE for executed checks.
 
 | Phase | Area | Deliverable | Status |
 |---:|---|---|---|
@@ -21,7 +21,7 @@ Priority: core and contract safety before integration; verification before relea
 | 16 | MCP Specifications | Tool manifest structural inspector | V |
 | 17 | MCP Specifications | Duplicate tool rejection | V |
 | 18 | MCP Specifications | Resources and prompts | I |
-| 19 | MCP Specifications | Protocol runtime | O |
+| 19 | MCP Specifications | Protocol runtime | I |
 | 20 | MCP Specifications | Conformance tests | I |
 | 21 | Database Specifications | Data model spec | V |
 | 22 | Database Specifications | Migration contracts | V |
@@ -66,7 +66,7 @@ Priority: core and contract safety before integration; verification before relea
 | 61 | Contract Testing | Positive cases | V |
 | 62 | Contract Testing | Negative malformed inputs | V |
 | 63 | Contract Testing | CLI end-to-end acceptance | V |
-| 64 | Contract Testing | Protocol integration | O |
+| 64 | Contract Testing | Protocol integration | I |
 | 65 | Contract Testing | Fuzz and property tests | O |
 | 66 | Compatibility Engine | Requirement diff | V |
 | 67 | Compatibility Engine | Removed and changed review gate | V |
@@ -83,10 +83,10 @@ Priority: core and contract safety before integration; verification before relea
 | 78 | Specification Registry | Persistent database | V |
 | 79 | Specification Registry | Search and metadata | V |
 | 80 | Specification Registry | Access controls | O |
-| 81 | SPEC Studio | Static JSON editor source | I |
-| 82 | SPEC Studio | Local validate/generate UI source | I |
-| 83 | SPEC Studio | Browser acceptance | I |
-| 84 | SPEC Studio | React/Monaco studio | I |
+| 81 | SPEC Studio | Static JSON editor source | V |
+| 82 | SPEC Studio | Local validate/generate UI source | V |
+| 83 | SPEC Studio | Browser acceptance | V |
+| 84 | SPEC Studio | React/Monaco studio | V |
 | 85 | SPEC Studio | Tauri desktop | O |
 | 86 | SDK & CLI | ECMAScript module SDK | V |
 | 87 | SDK & CLI | Local CLI source | V |
