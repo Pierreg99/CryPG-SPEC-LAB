@@ -30,7 +30,7 @@ Priority: core and contract safety before integration; verification before relea
 | 25 | Database Specifications | Database integration tests | V |
 | 26 | Schema Engineering | Scalar and object validation | V |
 | 27 | Schema Engineering | Array and enum validation | V |
-| 28 | Schema Engineering | XML/YAML/Protobuf | I |
+| 28 | Schema Engineering | XML/YAML/Protobuf | V |
 | 29 | Schema Engineering | Full JSON Schema dialect | O |
 | 30 | Schema Engineering | Reference resolution policy | V |
 | 31 | Hardware Specifications | Device schema | V |

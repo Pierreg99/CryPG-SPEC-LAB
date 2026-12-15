@@ -19,7 +19,7 @@ From explicit requirements to reproducible evidence. / Von Anforderungen zu übe
 
 | Verified previously | Source implemented | Open |
 |---:|---:|---:|
-| 45/100 | 24/100 | 31/100 |
+| 51/100 | 19/100 | 30/100 |
 
 V is prior verified scope, I is source/documentation pending acceptance, O is open. Current results: [PR #1](https://github.com/Pierreg99/CryPG-SPEC-LAB/pull/1). No production release.
 
@@ -93,10 +93,11 @@ JSON Schema, OpenAPI, AsyncAPI and MCP remain limited subset/structural checks, 
 
 ## Wave 03 — Standards and Studio Next
 - [Standards engine](standards/): Draft 2020-12, OpenAPI document validation, GraphQL SDL/query, restricted YAML, XSD 1.0, Protobuf descriptor roundtrip.
-- [Studio Next](studio-next/): React/Monaco local editor. Install `npm --prefix studio-next install --ignore-scripts`, build `npm --prefix studio-next run build`, serve repository root on loopback and open `/studio-next/dist/`.
+- [Studio Next](studio-next/): React/Monaco local editor. Install `npm --prefix studio-next ci --ignore-scripts`, build `npm --prefix studio-next run build`, serve repository root on loopback and open `/studio-next/dist/`.
 - [Formal verification](formal/): TLC and Alloy actual checker script with expected counterexamples. Review [security boundaries](docs/WAVE-03.md) before running.
 - `node src/cli.mjs schema-diff OLD NEW`: conservative subset comparison, unknown means review. Rust/WASM capability ABI v1, not a full native spec engine.
 - CI acceptance and resolved dependency artifacts are linked in [PR #1](https://github.com/Pierreg99/CryPG-SPEC-LAB/pull/1). No claims of complete standard certification or production deployment.
 
 ## Wave 04 — Protocol and supply-chain lab
 [Wave 04 evidence](docs/WAVE-04.md) · [Official schema pins](standards/schema-sources.json) · [C ABI](rust/include/spec_lab.h) · [Python version lock](standards/requirements.lock.txt). Full normative conformance and release remain evidence-gated.
+Wave 04 npm replay: [committed lock](studio-next/package-lock.json) · [CI evidence](docs/WAVE-04.md).

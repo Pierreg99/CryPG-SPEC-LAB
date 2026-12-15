@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -45,10 +45,7 @@ jobs:
       - run: python scripts/fetch-standard-schemas.py
       - run: python -m unittest discover -s standards -p 'test_*.py' -v
       - run: python -m pip freeze > resolved-python.txt
-      - run: npm --prefix studio-next install --ignore-scripts --no-audit --no-fund
-      - name: Capture public dependency lock for replay
-        run: |
-          node -e 'const fs=require("fs"),s=JSON.stringify(JSON.parse(fs.readFileSync("studio-next/package-lock.json")));for(let i=0;i<s.length;i+=2000)console.log("SPEC_LOCK_CHUNK_"+String(i/2000).padStart(3,"0")+"="+s.slice(i,i+2000));console.log("SPEC_LOCK_END="+Math.ceil(s.length/2000))'
+      - run: npm --prefix studio-next ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix studio-next audit --audit-level=high
       - run: npm --prefix studio-next run build
       - run: python -m playwright install --with-deps chromium
@@ -61,7 +58,7 @@ jobs:
             resolved-python.txt
             studio-next/package-lock.json
   rust-wasm:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
