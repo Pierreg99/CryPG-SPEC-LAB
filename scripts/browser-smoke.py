@@ -47,6 +47,19 @@ try:
         page.get_by_role("button",name="Generate TypeScript").click()
         expect(page.get_by_role("status")).to_contain_text("export type Contract")
         page.set_viewport_size({"width":390,"height":844})
+        # Monaco's ResizeObserver relayout is asynchronous. Require the actual
+        # viewport width invariant after layout settles, never hide overflow.
+        try:
+            page.wait_for_function("document.documentElement.scrollWidth <= window.innerWidth", timeout=5000)
+        except Exception:
+            print("Viewport overflow diagnostics:", page.evaluate("""() => ({
+              viewport: window.innerWidth,
+              scrollWidth: document.documentElement.scrollWidth,
+              overflowing: Array.from(document.querySelectorAll('main, .editors, .editors section, .editor, select, button, pre'))
+                .map(e => ({tag:e.tagName,cls:e.className,width:e.getBoundingClientRect().width,right:e.getBoundingClientRect().right}))
+                .filter(e=>e.right>window.innerWidth)
+            })"""))
+            raise
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         assert not errors,errors
         browser.close()
