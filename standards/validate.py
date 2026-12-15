@@ -12,6 +12,7 @@ from referencing import Registry
 from openapi_spec_validator import validate as validate_openapi
 from graphql import build_schema, parse, validate as gql_validate, validate_schema
 from google.protobuf import descriptor_pb2, descriptor_pool, message_factory, json_format
+from protocols import asyncapi_document, mcp_definition, mcp_tool_arguments
 
 LIMIT = 1_048_576
 
@@ -163,6 +164,12 @@ def protobuf_message(descriptor_bytes, full_name, data):
 
 def main(args):
     kind, *paths = args
+    if kind == "asyncapi" and len(paths) == 1:
+        return asyncapi_document(load_json(paths[0]))
+    if kind == "mcp" and len(paths) == 2:
+        return mcp_definition(paths[0], load_json(paths[1]))
+    if kind == "mcp-arguments" and len(paths) == 2:
+        return mcp_tool_arguments(load_json(paths[0]), load_json(paths[1]))
     if kind == "jsonschema" and len(paths) == 2:
         return schema2020(load_json(paths[0]), load_json(paths[1]))
     if kind == "openapi" and len(paths) == 1:
@@ -175,7 +182,7 @@ def main(args):
         return xml_xsd(read(paths[0]), read(paths[1]))
     if kind == "protobuf" and len(paths) == 3:
         return protobuf_message(read(paths[0]), paths[1], load_json(paths[2]))
-    raise ValueError("Usage: jsonschema SCHEMA INPUT | openapi DOC | graphql SDL QUERY | yaml DOC | xml XSD DOC | protobuf DESCRIPTOR NAME INPUT")
+    raise ValueError("Usage: asyncapi DOC | mcp DEFINITION DOC | mcp-arguments TOOL INPUT | jsonschema SCHEMA INPUT | openapi DOC | graphql SDL QUERY | yaml DOC | xml XSD DOC | protobuf DESCRIPTOR NAME INPUT")
 
 if __name__ == "__main__":
     try:

@@ -13,5 +13,8 @@
   },
   "devDependencies": {
     "vite": "7.3.8"
+  },
+  "overrides": {
+    "dompurify": "3.5.1"
   }
 }

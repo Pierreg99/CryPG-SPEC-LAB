@@ -1,5 +1,5 @@
 # 100 phases / 100 Phasen
-Priority: core and contract safety before integration; verification before release. I = implemented source or document (not necessarily accepted), O = open. V = previously verified for the named scope in Wave 1 or Wave 2; Wave 3 acceptance is recorded separately. I may mean a partial implementation (e.g. normative validation only for JSON Schema/OpenAPI, not all standards). Adapter source is not proof of external-tool execution. See EVIDENCE for executed checks.
+Priority: core and contract safety before integration; verification before release. I = implemented source or document (not necessarily accepted), O = open. V = previously verified for the named scope in Waves 1–3; Wave 4 acceptance is recorded separately. I may mean a partial implementation (e.g. normative validation only for JSON Schema/OpenAPI, not all standards). Adapter source is not proof of external-tool execution. See EVIDENCE for executed checks.
 
 | Phase | Area | Deliverable | Status |
 |---:|---|---|---|
@@ -15,14 +15,14 @@ Priority: core and contract safety before integration; verification before relea
 | 10 | AI Specification Engine | AI evaluation | O |
 | 11 | API Engineering | OpenAPI structural inspector | V |
 | 12 | API Engineering | AsyncAPI structural inspector | V |
-| 13 | API Engineering | GraphQL contracts | I |
+| 13 | API Engineering | GraphQL contracts | V |
 | 14 | API Engineering | Full normative validation | I |
 | 15 | API Engineering | API runtime integration | O |
 | 16 | MCP Specifications | Tool manifest structural inspector | V |
 | 17 | MCP Specifications | Duplicate tool rejection | V |
 | 18 | MCP Specifications | Resources and prompts | I |
 | 19 | MCP Specifications | Protocol runtime | O |
-| 20 | MCP Specifications | Conformance tests | O |
+| 20 | MCP Specifications | Conformance tests | I |
 | 21 | Database Specifications | Data model spec | V |
 | 22 | Database Specifications | Migration contracts | V |
 | 23 | Database Specifications | SQL adapters | V |
@@ -50,8 +50,8 @@ Priority: core and contract safety before integration; verification before relea
 | 45 | Security Specifications | Authentication integration | O |
 | 46 | Formal Verification | Finite graph reachability | V |
 | 47 | Formal Verification | Counterexample traces | V |
-| 48 | Formal Verification | TLA+ adapter | I |
-| 49 | Formal Verification | Alloy adapter | I |
+| 48 | Formal Verification | TLA+ adapter | V |
+| 49 | Formal Verification | Alloy adapter | V |
 | 50 | Formal Verification | Liveness verification | O |
 | 51 | Workflow Specifications | CI workflow source | V |
 | 52 | Workflow Specifications | CI execution acceptance | V |
@@ -70,8 +70,8 @@ Priority: core and contract safety before integration; verification before relea
 | 65 | Contract Testing | Fuzz and property tests | O |
 | 66 | Compatibility Engine | Requirement diff | V |
 | 67 | Compatibility Engine | Removed and changed review gate | V |
-| 68 | Compatibility Engine | Schema compatibility | I |
-| 69 | Compatibility Engine | Semver policy | I |
+| 68 | Compatibility Engine | Schema compatibility | V |
+| 69 | Compatibility Engine | Semver policy | V |
 | 70 | Compatibility Engine | Migration guidance | O |
 | 71 | Requirements Engineering | Requirement identity | V |
 | 72 | Requirements Engineering | Acceptance text | V |

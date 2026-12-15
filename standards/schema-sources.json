@@ -1,0 +1,20 @@
+{
+  "asyncapi-3.0.0": {
+    "repository": "asyncapi/spec-json-schemas",
+    "commit": "1ae5c69d7679f1925a20ab93fd2c7faeef0916cf",
+    "path": "schemas/3.0.0-without-$id.json",
+    "blob": "c315f0bdc8f27b9dd9c67c9e9ee56ce2e811830c"
+  },
+  "asyncapi-3.1.0": {
+    "repository": "asyncapi/spec-json-schemas",
+    "commit": "1ae5c69d7679f1925a20ab93fd2c7faeef0916cf",
+    "path": "schemas/3.1.0-without-$id.json",
+    "blob": "c7f55b4afffbfa9aaa6742d299e28b3caab45513"
+  },
+  "mcp-2026-07-28": {
+    "repository": "modelcontextprotocol/modelcontextprotocol",
+    "commit": "583690ba12fa3fd1c30a316495151226ac37f090",
+    "path": "schema/2026-07-28/schema.json",
+    "blob": "347f549a42ae859bd2c2d86f625a892a96e86012"
+  }
+}

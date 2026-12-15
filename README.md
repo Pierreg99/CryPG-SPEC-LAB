@@ -97,3 +97,6 @@ JSON Schema, OpenAPI, AsyncAPI and MCP remain limited subset/structural checks, 
 - [Formal verification](formal/): TLC and Alloy actual checker script with expected counterexamples. Review [security boundaries](docs/WAVE-03.md) before running.
 - `node src/cli.mjs schema-diff OLD NEW`: conservative subset comparison, unknown means review. Rust/WASM capability ABI v1, not a full native spec engine.
 - CI acceptance and resolved dependency artifacts are linked in [PR #1](https://github.com/Pierreg99/CryPG-SPEC-LAB/pull/1). No claims of complete standard certification or production deployment.
+
+## Wave 04 — Protocol and supply-chain lab
+[Wave 04 evidence](docs/WAVE-04.md) · [Official schema pins](standards/schema-sources.json) · [C ABI](rust/include/spec_lab.h) · [Python version lock](standards/requirements.lock.txt). Full normative conformance and release remain evidence-gated.

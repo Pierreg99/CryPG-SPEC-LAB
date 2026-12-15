@@ -41,3 +41,12 @@ Use the Quickstart in README. Full standards courses, formal languages, hardware
 | 28 TLA+ | Run TLC and check expected negative invariant | Positivprüfung und Gegenbeispiel nachvollziehen |
 | 29 Alloy | Check bounded assertion, witness and counterexample | Begrenzte SAT-Prüfung mit Zeugen |
 | 30 WASM SDK | Call versioned capability SDK, test uint32 boundary | Versionierte WASM-Schnittstelle und Grenzwert prüfen |
+
+## Wave 04 / Protokoll- und Lieferkettenlabor
+| Module | EN exercise | DE Übung |
+|---|---|---|
+| 31 AsyncAPI | Validate both published schema versions, remove required info | Beide Versionen prüfen, Pflichtfeld entfernen |
+| 32 MCP | Validate tools/call request and arguments; change version | Request und Argumente prüfen, Version ändern |
+| 33 Supply chain | Compare TLC publisher SHA-1 and pinned SHA-256 | Prüfsummen vergleichen; Vertrauensgrenzen dokumentieren |
+| 34 Native ABI | Compile C consumer against Rust shared library | C-Programm gegen native Rust-Bibliothek linken |
+| 35 Frontend maintenance | Replace private Monaco imports; audit and browser smoke | Öffentliche Schnittstelle, Audit und Browsertests prüfen |

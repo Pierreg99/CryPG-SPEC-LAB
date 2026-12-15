@@ -40,12 +40,17 @@ jobs:
         with:
           python-version: '3.12'
       - run: |
-          python -m pip install --only-binary=:all: -r standards/requirements.txt
+          python -m pip install --only-binary=:all: -r standards/requirements.lock.txt
+          python -m pip check
+      - run: python scripts/fetch-standard-schemas.py
       - run: python -m unittest discover -s standards -p 'test_*.py' -v
       - run: python -m pip freeze > resolved-python.txt
       - run: npm --prefix studio-next install --ignore-scripts --no-audit --no-fund
-      - run: npm --prefix studio-next run build
+      - name: Capture public dependency lock for replay
+        run: |
+          node -e 'const fs=require("fs"),s=JSON.stringify(JSON.parse(fs.readFileSync("studio-next/package-lock.json")));for(let i=0;i<s.length;i+=2000)console.log("SPEC_LOCK_CHUNK_"+String(i/2000).padStart(3,"0")+"="+s.slice(i,i+2000));console.log("SPEC_LOCK_END="+Math.ceil(s.length/2000))'
       - run: npm --prefix studio-next audit --audit-level=high
+      - run: npm --prefix studio-next run build
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/browser-smoke.py
       - uses: actions/upload-artifact@v4
@@ -69,4 +74,8 @@ jobs:
       - run: rustup target add wasm32-unknown-unknown
       - run: cargo build --manifest-path rust/Cargo.toml --release --target wasm32-unknown-unknown
       - run: node scripts/wasm-smoke.mjs rust/target/wasm32-unknown-unknown/release/crypg_spec_native.wasm
+      - run: cargo build --manifest-path rust/Cargo.toml --release
+      - run: |
+          cc -Wall -Wextra -Werror -I rust/include rust/examples/capability_smoke.c -L rust/target/release -lcrypg_spec_native -o "$RUNNER_TEMP/capability-smoke"
+          LD_LIBRARY_PATH="$PWD/rust/target/release" "$RUNNER_TEMP/capability-smoke"
       - run: bash scripts/formal-ci.sh
