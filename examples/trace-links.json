@@ -1,0 +1,12 @@
+[
+  {
+    "kind": "depends",
+    "requirement": "REQ-2",
+    "target": "REQ-1"
+  },
+  {
+    "kind": "test",
+    "requirement": "REQ-1",
+    "target": "persist-reopen"
+  }
+]

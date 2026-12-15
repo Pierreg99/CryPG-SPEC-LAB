@@ -1,0 +1,16 @@
+{
+  "id": "trace-example",
+  "version": "1.0.0",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Store specification",
+      "acceptance": "Saved after restart"
+    },
+    {
+      "id": "REQ-2",
+      "text": "Read specification",
+      "acceptance": "Can retrieve by ID"
+    }
+  ]
+}

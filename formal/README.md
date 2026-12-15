@@ -1,0 +1,4 @@
+# Formal adapters / Formale Adapter
+Local trusted tool installation only. TLA+ TLC and Alloy examples plus bounded subprocess adapter; no JARs downloaded or executed by this project automatically. Install verified compatible JARs independently. The Alloy command assumes a CLI-capable distribution (verify its help). The adapter returns REVIEW_REQUIRED regardless of process status: inspect actual model-checker results, counterexamples and scope. No proof claim until both engines are executed.
+
+DE: Lokale Modelle und Adapter, keine automatische Installation und kein behaupteter Beweis. TLC und Alloy separat prüfen.

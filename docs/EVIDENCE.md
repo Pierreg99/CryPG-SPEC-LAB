@@ -1,0 +1,10 @@
+# Evidence / Nachweise
+## Foundation commit 6a488933e07e3be52a862087e5641a960e6dd888
+- Push CI [49402410964](https://github.com/Pierreg99/CryPG-SPEC-LAB/actions/runs/49402410964): success; job logs confirm 29/29 Node tests, syntax checks and 7 CLI smoke commands.
+- PR CI [49402412631](https://github.com/Pierreg99/CryPG-SPEC-LAB/actions/runs/49402412631): success.
+- V in roadmap denotes previously verified foundation scope, not full standard compliance or current-commit acceptance.
+## Wave 2
+- 29 previously verified roadmap entries, 32 implemented source/doc entries pending specific acceptance, 39 open.
+- Added regression, SQLite persistence, migration, local-reference, hardware profile, provider, traceability and negative CLI tests; Rust/WASM build/test job configured.
+- Current-commit CI results: pending at authoring; see PR conversation for evidence tied to exact head. Browser, TLC/Alloy engine execution, physical device and production acceptance NOT_RUN.
+- No paid AI calls or automatic merge. The external adapter's declared cost ceiling is not verified against a real provider.

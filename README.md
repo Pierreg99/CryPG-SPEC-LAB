@@ -1,1 +1,90 @@
-# CryPG-SPEC-LAB
+<div align="center">
+
+![CryPG SPEC-LAB](assets/spec-lab.svg)
+
+# CRYPG SPEC-LAB
+**CRYO ULTRA FUSION · Specification Engineering · DE / EN**
+
+From explicit requirements to reproducible evidence. / Von Anforderungen zu überprüfbaren Nachweisen.
+
+[![Quickstart](assets/start.svg)](#quickstart) [![Roadmap](assets/roadmap.svg)](docs/ROADMAP.md) [![Studio](assets/studio.svg)](studio/) [![Masterclass](assets/masterclass.svg)](docs/MASTERCLASS.md)
+
+[![Core](assets/core.svg)](src/core.mjs) [![Registry](assets/registry.svg)](src/persistent.mjs) [![Formal](assets/formal.svg)](formal/) [![Native](assets/native.svg)](rust/) [![Security](assets/security.svg)](docs/THREAT-MODEL.md) [![Evidence](assets/evidence.svg)](docs/EVIDENCE.md)
+
+</div>
+
+## Status / Lieferstatus
+
+| Verified previously | Source implemented | Open |
+|---:|---:|---:|
+| 29/100 | 32/100 | 39/100 |
+
+V is prior verified scope, I is source/documentation pending acceptance, O is open. Current results: [PR #1](https://github.com/Pierreg99/CryPG-SPEC-LAB/pull/1). No production release.
+
+## Engineering areas / Entwicklungsbereiche
+
+| Area | Capability in this branch |
+|---|---|
+| Core, schema | Versioned requirements, strict JSON subset, bounded local references |
+| API, MCP | OpenAPI/AsyncAPI structural checks; MCP tools/resources/prompts manifests |
+| Registry, database | Local SQLite storage, constrained DDL, conservative migration report |
+| Hardware | Declared device profile and requirement comparison |
+| AI, agents | Offline drafts, default-deny adapter policy, agent role contracts |
+| Formal | Finite reachability; local TLC/Alloy adapter and models |
+| Codegen, compatibility | Structural TS output, requirement diff, golden fixture |
+| Architecture, security | ADR, threat model, role checks and policy gates |
+| Requirements, testing | Dependency graph, trace coverage, positive/negative tests |
+| SDK, CLI, Studio | ESM subpaths, local commands, static editor, Rust/WASM primitive |
+| Workflow, masterclass | CI jobs, roadmap, 20 bilingual learning modules |
+
+## Quickstart
+
+Node.js 22.13+; no npm dependencies. Node SQLite may emit an experimental warning.
+
+```sh
+npm run check
+npm test
+node src/cli.mjs spec examples/spec.json
+node src/cli.mjs validate examples/spec.json examples/input.json
+node src/cli.mjs schema-local examples/local-schema.json examples/local-input.json
+node src/cli.mjs inspect-extended openapi examples/openapi.json
+node src/cli.mjs inspect-extended asyncapi examples/asyncapi.json
+node src/cli.mjs inspect-extended mcp examples/mcp.json
+node src/cli.mjs registry-add local.db examples/spec.json
+node src/cli.mjs registry-get local.db example 1.0.0
+node src/cli.mjs database-ddl examples/database.json
+node src/cli.mjs device examples/device.json examples/device-requirements.json
+node src/cli.mjs trace examples/trace-spec.json examples/trace-links.json
+node src/cli.mjs generate examples/spec.json
+node src/cli.mjs model examples/model.json
+```
+
+Local studio: `python3 -m http.server 8000 --bind 127.0.0.1` from repository root; open http://127.0.0.1:8000/studio/. No public deployment.
+
+## Architecture / Architektur
+
+```mermaid
+flowchart TD
+  CLI[CLI] --> Core[Portable core]
+  UI[Local SPEC Studio] --> Core
+  Core --> Standards[Bounded validators]
+  Core --> Domain[Database and device models]
+  Core --> Trace[Traceability]
+  CLI --> Registry[(SQLite registry)]
+  Core --> AI[Offline provider gate]
+  Core --> Formal[Finite model checker]
+  CLI -. optional local integration .-> Tools[TLC and Alloy adapters]
+  Native[Rust / WASM prototype] --> Evidence[CI and review]
+  Standards --> Evidence
+  Trace --> Evidence
+  Registry --> Evidence
+  Formal --> Evidence
+```
+
+## Learning & contribution / Lernen und Mitwirken
+
+[Masterclass DE/EN](docs/MASTERCLASS.md) · [Roadmap](docs/ROADMAP.md) · [Agent profiles](AGENTS.md) · [ADR](docs/ADR-001.md) · [Security](SECURITY.md) · [Threat model](docs/THREAT-MODEL.md)
+
+## Boundaries / Grenzen
+
+JSON Schema, OpenAPI, AsyncAPI and MCP remain limited subset/structural checks, not normative certification. No physical hardware probing, real paid AI provider, multi-user authentication, full Rust engine, React/Monaco or Tauri app. TLC/Alloy models and adapters require actual trusted external tool execution. Native/WASM is a small compatibility primitive. Browser acceptance and release gates are separate. No automatic merge.

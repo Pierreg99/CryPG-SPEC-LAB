@@ -1,0 +1,8 @@
+{
+  "architecture": "arm64",
+  "minMemoryMiB": 2048,
+  "minCpuCores": 4,
+  "apis": [
+    "vulkan"
+  ]
+}

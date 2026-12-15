@@ -1,0 +1,29 @@
+{
+  "tools": [
+    {
+      "name": "validate_spec",
+      "description": "Validate a local input",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "read",
+              "write"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "mode"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

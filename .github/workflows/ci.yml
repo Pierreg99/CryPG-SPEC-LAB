@@ -1,0 +1,52 @@
+name: Specification CI
+on:
+  push:
+    branches: [main, 'astra/**']
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: spec-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run check
+      - run: npm test
+      - run: |
+          node src/cli.mjs spec examples/spec.json
+          node src/cli.mjs validate examples/spec.json examples/input.json
+          node src/cli.mjs inspect openapi examples/openapi.json
+          node src/cli.mjs inspect asyncapi examples/asyncapi.json
+          node src/cli.mjs inspect mcp examples/mcp.json
+          node src/cli.mjs model examples/model.json
+          node src/cli.mjs generate examples/spec.json
+          node src/cli.mjs schema-local examples/local-schema.json examples/local-input.json
+          node src/cli.mjs inspect-extended openapi examples/openapi.json
+          node src/cli.mjs database-ddl examples/database.json
+          node src/cli.mjs device examples/device.json examples/device-requirements.json
+          node src/cli.mjs trace examples/trace-spec.json examples/trace-links.json
+          node src/cli.mjs registry-add "$RUNNER_TEMP/spec-registry.db" examples/spec.json
+          node src/cli.mjs registry-get "$RUNNER_TEMP/spec-registry.db" example 1.0.0
+  rust-wasm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: cargo test --manifest-path rust/Cargo.toml
+      - run: rustup target add wasm32-unknown-unknown
+      - run: cargo build --manifest-path rust/Cargo.toml --release --target wasm32-unknown-unknown
+      - run: node scripts/wasm-smoke.mjs rust/target/wasm32-unknown-unknown/release/crypg_spec_native.wasm
