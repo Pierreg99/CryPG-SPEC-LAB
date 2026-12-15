@@ -1,0 +1,7 @@
+# Master Wave 06 / Etappe 06
+## Baseline
+PR #2 merged outside this task. Exact previous head cea4049be46a23483ad6161661ffe88d9012079c [CI 49454080350](https://github.com/Pierreg99/Spec-LabOM/actions/runs/49454080350) both jobs succeeded: Node 61, Python 24, Rust 6, WASM 5, native C 5, TLC/Alloy, Chromium, 0 npm findings. Phases 19/64 verified for limited local stdio and reference integration, not full protocol certification.
+## Wave 06
+JSON/YAML normalized import through the existing Node validator and SQLite registry; explicit architecture graph and layer checks; offline draft fidelity evaluation; conservative workflow grammar/policy; 850 deterministic seeded property cases for schema bounds, compatibility and finite model reachability. Seven new Python and eight new Node test cases defined. No added dependencies. Two existing CI jobs only. 
+Roadmap 57 V, 24 I, 19 O. New head requires CI; phase 44 is partial seeded testing, not coverage-guided fuzzing; workflow grammar and architecture are explicit restricted contracts, not full GitHub or inferred dependency certification. Offline evaluation is not real LLM evaluation. 
+Remaining priorities: full schema suite, native SDKs, authenticated registry, HTTP/MCP transports, hardware, formal liveness, code generation, desktop packaging and release gates. No paid calls, merge or deployment.

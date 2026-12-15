@@ -57,3 +57,12 @@ Use the Quickstart in README. Full standards courses, formal languages, hardware
 | 36 MCP stdio | Run subprocess discovery/list/echo test; send unsupported version | Discovery, Liste, Echo und falsche Version prüfen |
 | 37 AsyncAPI links | Break operation channel/message reference; inspect rejection | Kanal-/Nachrichtenreferenz absichtlich ungültig machen |
 | 38 Bounded transport | Send malformed, duplicate or oversized frame | Fehlerhafte, doppelte und zu große Nachrichten prüfen |
+
+## Wave 06 / Engineering contracts
+| Module | EN exercise | DE Übung |
+|---|---|---|
+| 39 Import | Normalize equivalent JSON and YAML, reopen SQLite | JSON/YAML normalisieren und Registry erneut öffnen |
+| 40 Architecture | Introduce a dependency cycle and layer violation | Zyklus und Schichtverletzung erkennen |
+| 41 Draft evaluation | Change draft text and falsely mark accepted | Veränderten Entwurf und falsche Abnahme erkennen |
+| 42 Workflow policy | Reject elevated permissions and unbounded runner | Überhöhte Rechte und fehlende Limits erkennen |
+| 43 Property tests | Replay deterministic seeds | Reproduzierbare Zufallsfälle prüfen |

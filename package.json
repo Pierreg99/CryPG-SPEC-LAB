@@ -18,7 +18,9 @@
     "./trace": "./src/trace.mjs",
     "./formal": "./src/formal-adapters.mjs",
     "./compatibility": "./src/compatibility.mjs",
-    "./wasm": "./src/wasm-sdk.mjs"
+    "./wasm": "./src/wasm-sdk.mjs",
+    "./architecture": "./src/architecture.mjs",
+    "./evaluation": "./src/evaluation.mjs"
   },
   "scripts": {
     "test": "node --test",

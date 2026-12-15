@@ -19,7 +19,7 @@ From explicit requirements to reproducible evidence. / Von Anforderungen zu übe
 
 | Verified previously | Source implemented | Open |
 |---:|---:|---:|
-| 55/100 | 17/100 | 28/100 |
+| 57/100 | 24/100 | 19/100 |
 
 V is prior verified scope, I is source/documentation pending acceptance, O is open. Current results: [PR #1](https://github.com/Pierreg99/CryPG-SPEC-LAB/pull/1). No production release.
 
@@ -103,3 +103,5 @@ JSON Schema, OpenAPI, AsyncAPI and MCP remain limited subset/structural checks, 
 Wave 04 npm replay: [committed lock](studio-next/package-lock.json) · [CI evidence](docs/WAVE-04.md).
 ## Wave 05
 [Verified Wave 04 closure and new local protocol runtime](docs/WAVE-05.md) · [MCP stdio](standards/mcp_stdio.py) · [AsyncAPI semantic links](standards/asyncapi_semantics.py).
+## Wave 06
+[Engineering evidence](docs/WAVE-06.md) · [Cross-format import](standards/spec_import.py) · [Workflow policy](standards/workflow_policy.py) · [Architecture graph](src/architecture.mjs) · [Offline evaluation](src/evaluation.mjs).
