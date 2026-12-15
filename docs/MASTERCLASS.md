@@ -27,3 +27,17 @@ Use the Quickstart in README. Full standards courses, formal languages, hardware
 | 18 Rust/WASM | cargo test --manifest-path rust/Cargo.toml; build WASM and call exports | Native Tests und WASM-Exports prüfen |
 | 19 Extended contracts | inspect-extended openapi examples/openapi.json; remove description | Antwortbeschreibung entfernen und Fehler prüfen |
 | 20 Security review | Read THREAT-MODEL.md and reproduce negative tests | Bedrohungsmodell lesen und Negativtests wiederholen |
+
+## Wave 03 / Normenlabor
+| Module | EN exercise | DE Übung |
+|---|---|---|
+| 21 JSON Schema | Run Draft 2020-12 composition and local-ref tests | Komposition, unevaluatedProperties und Referenzen prüfen |
+| 22 OpenAPI/GraphQL | Remove response description; query unknown field | Antwortbeschreibung und unbekanntes Feld testen |
+| 23 YAML/XML | Reject duplicate keys, aliases, DTD and external schema | Doppelte Schlüssel, Aliase, DTD und externe Schemas sperren |
+| 24 Protobuf | Build descriptor, serialize and decode a message | Descriptor erstellen und Binär-Roundtrip prüfen |
+| 25 Compatibility | Widen numeric range; reject removed enum member | Wertebereich erweitern, Enum-Änderung bewerten |
+| 26 Semver | Try major and minor increments for a breaking change | Major-/Minor-Regel prüfen |
+| 27 React/Monaco | Build Studio Next; run browser smoke | Studio bauen, Browser-Tests ausführen |
+| 28 TLA+ | Run TLC and check expected negative invariant | Positivprüfung und Gegenbeispiel nachvollziehen |
+| 29 Alloy | Check bounded assertion, witness and counterexample | Begrenzte SAT-Prüfung mit Zeugen |
+| 30 WASM SDK | Call versioned capability SDK, test uint32 boundary | Versionierte WASM-Schnittstelle und Grenzwert prüfen |

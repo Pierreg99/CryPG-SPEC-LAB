@@ -1,0 +1,6 @@
+# Wave 03 / Etappe 03
+Baseline dd35eac252c4d8f831a977d91736d3a973af5e64: both CI runs 49403207115 and 49403219092 succeeded, with 55 Node tests, 3 Rust tests, WASM build/smoke and 14 CLI checks (previous PR evidence).
+This wave adds standard library-backed validation (Draft 2020-12 and OpenAPI, GraphQL, restricted YAML, XSD, Protobuf descriptors), conservative schema compatibility, semver policy, React/Monaco Studio, browser tests, formal checker execution with negative controls and a capability SDK ABI. Existing 55 Node tests retained.
+Roadmap: 45 previously verified, 24 implemented/partial pending acceptance, 31 open. The next CI run must verify the new code; no claim before logs.
+Security: no external AI calls; reference retrieval restricted; no secrets, no deployment, read-only CI, two bounded jobs, PR-only feature CI to avoid duplicate push runs. Exact direct library pins; transitive lockfiles generated in CI as artifacts, not yet committed. npm audit is a high-severity gate. Official formal release archives lack API digests; observed hashes will be recorded, independent artifact verification remains open.
+Limits: AsyncAPI/MCP full normative validation, official JSON Schema test suite, .proto compiler, XSD 1.1, full schema compatibility, Tauri, physical hardware and real billing remain open. No unverified merge.

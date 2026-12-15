@@ -1,0 +1,2 @@
+# SPEC Studio Next / React + Monaco
+Run `npm install --ignore-scripts` and `npm run build` in this directory (Node 22). Serve repository root via `python3 -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000/studio-next/dist/. Uses bundled editor/workers, no CDN. Browser checks from root: `python scripts/browser-smoke.py` after installing Playwright and Chromium. Uses the existing browser-safe subset; full Python validators remain CLI-only. No Tauri or hosted service.

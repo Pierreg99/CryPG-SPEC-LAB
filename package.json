@@ -1,6 +1,6 @@
 {
   "name": "crypg-spec-lab",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -16,7 +16,9 @@
     "./domain": "./src/domain.mjs",
     "./provider": "./src/provider.mjs",
     "./trace": "./src/trace.mjs",
-    "./formal": "./src/formal-adapters.mjs"
+    "./formal": "./src/formal-adapters.mjs",
+    "./compatibility": "./src/compatibility.mjs",
+    "./wasm": "./src/wasm-sdk.mjs"
   },
   "scripts": {
     "test": "node --test",

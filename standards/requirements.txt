@@ -1,0 +1,9 @@
+# Direct pins; transitive resolution is captured by CI, not a fully hashed lock.
+jsonschema==4.26.0
+referencing==0.37.0
+openapi-spec-validator==0.9.0
+graphql-core==3.2.14
+PyYAML==6.0.3
+lxml==6.2.1
+protobuf==6.33.6
+playwright==1.57.0

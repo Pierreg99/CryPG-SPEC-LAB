@@ -1,7 +1,7 @@
 name: Specification CI
 on:
   push:
-    branches: [main, 'astra/**']
+    branches: [main]
   pull_request:
 permissions:
   contents: read
@@ -11,7 +11,7 @@ concurrency:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,9 +36,26 @@ jobs:
           node src/cli.mjs trace examples/trace-spec.json examples/trace-links.json
           node src/cli.mjs registry-add "$RUNNER_TEMP/spec-registry.db" examples/spec.json
           node src/cli.mjs registry-get "$RUNNER_TEMP/spec-registry.db" example 1.0.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: -r standards/requirements.txt
+      - run: python -m unittest discover -s standards -p 'test_*.py' -v
+      - run: python -m pip freeze > resolved-python.txt
+      - run: npm --prefix studio-next install --ignore-scripts --no-audit --no-fund
+      - run: npm --prefix studio-next run build
+      - run: npm --prefix studio-next audit --audit-level=high
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/browser-smoke.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resolved-dependencies
+          path: |
+            resolved-python.txt
+            studio-next/package-lock.json
   rust-wasm:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,3 +67,4 @@ jobs:
       - run: rustup target add wasm32-unknown-unknown
       - run: cargo build --manifest-path rust/Cargo.toml --release --target wasm32-unknown-unknown
       - run: node scripts/wasm-smoke.mjs rust/target/wasm32-unknown-unknown/release/crypg_spec_native.wasm
+      - run: bash scripts/formal-ci.sh
