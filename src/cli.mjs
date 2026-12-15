@@ -4,6 +4,7 @@ import {verifySpec,validate,inspectContract,generateType,checkModel,compareRequi
 import {validateLocalSchema,inspectExtended} from './standards.mjs';
 import {sqliteDDL,checkDevice,migrationContract} from './domain.mjs';
 import {traceRequirements} from './trace.mjs';
+import {compareSchema} from './compatibility.mjs';
 function read(path){
  if(!path)throw Error('Missing input path');
  if(!statSync(path).isFile()||statSync(path).size>1048576)throw Error('Expected file <= 1 MiB');
@@ -26,8 +27,9 @@ try{
  case 'trace': result=traceRequirements(read(a),read(b));break;
  case 'registry-add': {const {SqliteRegistry}=await import('./persistent.mjs');const r=new SqliteRegistry(a);try{result={key:r.add(read(b))}}finally{r.close()}break}
  case 'registry-get': {const {SqliteRegistry}=await import('./persistent.mjs');const r=new SqliteRegistry(a);try{result={spec:r.get(b,c)}}finally{r.close()}break}
+ case 'schema-diff': result=compareSchema(read(a),read(b));break;
  case 'diff': result=compareRequirements(read(a),read(b));break;
- default: throw Error('Usage: spec FILE | validate SPEC INPUT | inspect KIND FILE | generate SPEC | model FILE | diff OLD NEW | schema-local SCHEMA INPUT | inspect-extended KIND FILE | database-ddl MODEL | migration OLD NEW | device PROFILE REQUIREMENTS | trace SPEC LINKS | registry-add DB SPEC | registry-get DB ID VERSION');
+ default: throw Error('Usage: spec FILE | validate SPEC INPUT | inspect KIND FILE | generate SPEC | model FILE | schema-diff OLD NEW | diff OLD NEW | schema-local SCHEMA INPUT | inspect-extended KIND FILE | database-ddl MODEL | migration OLD NEW | device PROFILE REQUIREMENTS | trace SPEC LINKS | registry-add DB SPEC | registry-get DB ID VERSION');
  }
  if(result){console.log(JSON.stringify(result,null,2));if(result.valid===false||result.safe===false)process.exitCode=1}
 }catch(e){console.error(e.message);process.exitCode=2}

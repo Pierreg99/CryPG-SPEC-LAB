@@ -3,3 +3,9 @@
 *.db-wal
 rust/target/
 node_modules/
+
+__pycache__/
+.studio-venv/
+studio-next/dist/
+
+.cache/standards/

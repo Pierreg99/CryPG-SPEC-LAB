@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createCapabilitySDK} from '../src/wasm-sdk.mjs';
 const path=process.argv[2];if(!path)throw Error('WASM path required');
-const {instance}=await WebAssembly.instantiate(readFileSync(path));
-assert.equal(instance.exports.is_compatible(3,7),1);
-assert.equal(instance.exports.is_compatible(7,3),0);
-assert.equal(instance.exports.missing_requirements(7,3),4);
-console.log('WASM smoke: 3 assertions passed');
+const sdk=await createCapabilitySDK(readFileSync(path));
+assert.equal(sdk.version,1);
+assert.deepEqual(sdk.compare(3,7),{compatible:true,missing:0,matchedCount:2,missingCount:0});
+assert.deepEqual(sdk.compare(7,3),{compatible:false,missing:4,matchedCount:2,missingCount:1});
+assert.deepEqual(sdk.compare(0xffffffff,0),{compatible:false,missing:0xffffffff,matchedCount:0,missingCount:32});
+assert.throws(()=>sdk.compare(-1,0));
+console.log('WASM SDK smoke: 5 assertions passed');

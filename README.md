@@ -11,13 +11,15 @@ From explicit requirements to reproducible evidence. / Von Anforderungen zu übe
 
 [![Core](assets/core.svg)](src/core.mjs) [![Registry](assets/registry.svg)](src/persistent.mjs) [![Formal](assets/formal.svg)](formal/) [![Native](assets/native.svg)](rust/) [![Security](assets/security.svg)](docs/THREAT-MODEL.md) [![Evidence](assets/evidence.svg)](docs/EVIDENCE.md)
 
+[![Standards](assets/standards.svg)](standards/) [![Studio Next](assets/studio-next.svg)](studio-next/) · [Wave 03 evidence](docs/WAVE-03.md)
+
 </div>
 
 ## Status / Lieferstatus
 
 | Verified previously | Source implemented | Open |
 |---:|---:|---:|
-| 29/100 | 32/100 | 39/100 |
+| 55/100 | 17/100 | 28/100 |
 
 V is prior verified scope, I is source/documentation pending acceptance, O is open. Current results: [PR #1](https://github.com/Pierreg99/CryPG-SPEC-LAB/pull/1). No production release.
 
@@ -88,3 +90,16 @@ flowchart TD
 ## Boundaries / Grenzen
 
 JSON Schema, OpenAPI, AsyncAPI and MCP remain limited subset/structural checks, not normative certification. No physical hardware probing, real paid AI provider, multi-user authentication, full Rust engine, React/Monaco or Tauri app. TLC/Alloy models and adapters require actual trusted external tool execution. Native/WASM is a small compatibility primitive. Browser acceptance and release gates are separate. No automatic merge.
+
+## Wave 03 — Standards and Studio Next
+- [Standards engine](standards/): Draft 2020-12, OpenAPI document validation, GraphQL SDL/query, restricted YAML, XSD 1.0, Protobuf descriptor roundtrip.
+- [Studio Next](studio-next/): React/Monaco local editor. Install `npm --prefix studio-next ci --ignore-scripts`, build `npm --prefix studio-next run build`, serve repository root on loopback and open `/studio-next/dist/`.
+- [Formal verification](formal/): TLC and Alloy actual checker script with expected counterexamples. Review [security boundaries](docs/WAVE-03.md) before running.
+- `node src/cli.mjs schema-diff OLD NEW`: conservative subset comparison, unknown means review. Rust/WASM capability ABI v1, not a full native spec engine.
+- CI acceptance and resolved dependency artifacts are linked in [PR #1](https://github.com/Pierreg99/CryPG-SPEC-LAB/pull/1). No claims of complete standard certification or production deployment.
+
+## Wave 04 — Protocol and supply-chain lab
+[Wave 04 evidence](docs/WAVE-04.md) · [Official schema pins](standards/schema-sources.json) · [C ABI](rust/include/spec_lab.h) · [Python version lock](standards/requirements.lock.txt). Full normative conformance and release remain evidence-gated.
+Wave 04 npm replay: [committed lock](studio-next/package-lock.json) · [CI evidence](docs/WAVE-04.md).
+## Wave 05
+[Verified Wave 04 closure and new local protocol runtime](docs/WAVE-05.md) · [MCP stdio](standards/mcp_stdio.py) · [AsyncAPI semantic links](standards/asyncapi_semantics.py).

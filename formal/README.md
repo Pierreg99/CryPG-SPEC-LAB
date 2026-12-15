@@ -1,4 +1,3 @@
-# Formal adapters / Formale Adapter
-Local trusted tool installation only. TLA+ TLC and Alloy examples plus bounded subprocess adapter; no JARs downloaded or executed by this project automatically. Install verified compatible JARs independently. The Alloy command assumes a CLI-capable distribution (verify its help). The adapter returns REVIEW_REQUIRED regardless of process status: inspect actual model-checker results, counterexamples and scope. No proof claim until both engines are executed.
-
-DE: Lokale Modelle und Adapter, keine automatische Installation und kein behaupteter Beweis. TLC und Alloy separat prüfen.
+# Formal verification / Formale Verifikation
+Run `bash scripts/formal-ci.sh` in a disposable, unprivileged environment with Java, curl and network access. Uses tagged official TLC 1.7.4 and Alloy 6.2.0 releases; their release API provided no SHA-256 digest. The script records observed hashes, not independently authenticated artifact pins. No secrets or credentials should be available. The TLC model checks type and no-direct-approval safety, and the negative config must produce a specific invariant violation. Alloy Java API checks no direct approval at scope 4, reachability witness and intentional counterexample. These are model-specific properties, not proof of the implementation or arbitrary programs. 
+DE: Echte Modellprüfer mit Positiv- und Negativfällen; begrenzte Modellabnahme statt universeller Beweisbehauptung.

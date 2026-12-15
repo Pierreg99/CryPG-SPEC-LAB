@@ -1,0 +1,5 @@
+# SPEC Studio Next / React + Monaco
+Run `npm ci --ignore-scripts` and `npm run build` in this directory (Node 22). Serve repository root via `python3 -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000/studio-next/dist/. Uses bundled editor/workers, no CDN. Browser checks from root: `python scripts/browser-smoke.py` after installing Playwright and Chromium. Uses the existing browser-safe subset; full Python validators remain CLI-only. No Tauri or hosted service.
+CI replay: package-lock.json is the actual lock from Wave 04 run 49452639212. Browser CI uses ubuntu-24.04 because Playwright 1.57.0 does not support ubuntu-26.04.
+
+The New JSON input button creates an empty object, and Restore example input resets only the input model. Both replace the current input and clear stale validation results; use Validate again.
