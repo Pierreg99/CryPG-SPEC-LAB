@@ -18,6 +18,11 @@ function Editor({label,initial,handle,id}){
 function App(){
  const schema=useRef(null),input=useRef(null);
  const [mode,setMode]=useState('schema'),[result,setResult]=useState('Ready / Bereit');
+ function replaceInput(value){
+  if(!input.current){setResult('Editor is not ready');return}
+  input.current.setValue(value);
+  setResult('Input replaced / Eingabe ersetzt — validate to update the result.');
+ }
  function run(generate=false){
   try{
    const a=schema.current.getValue(),b=input.current.getValue();
@@ -31,6 +36,6 @@ function App(){
  return <main><header><p>CRYO ULTRA FUSION · LOCAL WORKSPACE</p><h1>SPEC Studio Next</h1><p>Specification validation / Spezifikationsprüfung · Offline browser subset</p></header>
  <label htmlFor="mode">Mode / Modus</label><select id="mode" value={mode} onChange={e=>setMode(e.target.value)}><option value="schema">JSON Schema subset</option><option value="openapi">OpenAPI structural</option><option value="asyncapi">AsyncAPI structural</option><option value="mcp">MCP manifest</option></select>
  <div className="editors"><Editor label="Specification" initial={defaults.schema} handle={schema} id="spec-editor"/><Editor label="Input" initial={defaults.input} handle={input} id="input-editor"/></div>
- <div className="actions"><button onClick={()=>run()}>Validate</button><button onClick={()=>run(true)}>Generate TypeScript</button></div><h2>Result / Ergebnis</h2><pre role="status" aria-live="polite">{result}</pre><p>Full standard validators are available through the local Python CLI; no external AI or CDN calls.</p></main>
+ <div className="actions"><button onClick={()=>run()}>Validate</button><button onClick={()=>run(true)}>Generate TypeScript</button><button onClick={()=>replaceInput("{}")}>New JSON input</button><button onClick={()=>replaceInput(defaults.input)}>Restore example input</button></div><h2>Result / Ergebnis</h2><pre role="status" aria-live="polite">{result}</pre><p>Full standard validators are available through the local Python CLI; no external AI or CDN calls.</p></main>
 }
 createRoot(document.getElementById('root')).render(<App/>);

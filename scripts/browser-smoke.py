@@ -27,18 +27,30 @@ try:
         expect(page.locator("#input-editor .monaco-editor")).to_be_visible(timeout=20000)
         page.get_by_role("button",name="Validate").click()
         expect(page.get_by_role("status")).to_contain_text('"valid": true')
-        page.locator("#input-editor .monaco-editor").click()
-        page.keyboard.press("Control+a")
-        page.keyboard.insert_text("{}")
+        # Use the product's visible new-input action instead of clicking a blank
+        # part of Monaco and relying on browser-level Ctrl+A selection.
+        page.get_by_role("button",name="New JSON input").click()
+        expect(page.get_by_role("status")).to_contain_text("Input replaced")
         page.get_by_role("button",name="Validate").click()
         expect(page.get_by_role("status")).to_contain_text('"valid": false')
+        expect(page.get_by_role("status")).to_contain_text("missing name")
+        # Keyboard editing of the actual text line must still work.
+        page.locator("#input-editor .view-line").first.click()
+        page.keyboard.press("Home")
+        page.keyboard.press("Delete")
+        page.get_by_role("button",name="Validate").click()
+        expect(page.get_by_role("status")).to_contain_text("Error:")
+        # Restore a real valid input through the public UI and validate again.
+        page.get_by_role("button",name="Restore example input").click()
+        page.get_by_role("button",name="Validate").click()
+        expect(page.get_by_role("status")).to_contain_text('"valid": true')
         page.get_by_role("button",name="Generate TypeScript").click()
         expect(page.get_by_role("status")).to_contain_text("export type Contract")
         page.set_viewport_size({"width":390,"height":844})
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         assert not errors,errors
         browser.close()
-        print("Browser smoke: static and React/Monaco validation, code generation, mobile viewport passed")
+        print("Browser smoke: static and React/Monaco positive/negative validation, keyboard edit, restore, code generation, mobile viewport passed")
 finally:
     server.shutdown()
     server.server_close()
