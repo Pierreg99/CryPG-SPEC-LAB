@@ -1,5 +1,5 @@
 # 100 phases / 100 Phasen
-Priority: core and contract safety before integration; verification before release. I = implemented source or document (not necessarily accepted), O = open. V = previously verified for the named scope in Waves 1–9; Wave 10 acceptance is recorded separately. I may mean a partial implementation (e.g. normative validation only for JSON Schema/OpenAPI, not all standards). Adapter source is not proof of external-tool execution. See EVIDENCE for executed checks.
+Priority: core and contract safety before integration; verification before release. I = implemented source or document (not necessarily accepted), O = open. V = previously verified for the named scope; the status ledger is reconciled conservatively against [Progress](PROGRESS.md). I may mean a partial implementation (e.g. normative validation only for JSON Schema/OpenAPI, not all standards). Adapter source is not proof of external-tool execution. See EVIDENCE for executed checks.
 
 | Phase | Area | Deliverable | Status |
 |---:|---|---|---|
@@ -103,3 +103,6 @@ Priority: core and contract safety before integration; verification before relea
 | 98 | Agent Engineering | Agent runtime | V |
 | 99 | Agent Engineering | Multi-agent orchestration | V |
 | 100 | Agent Engineering | Budget and approval enforcement | V |
+
+## Delivery navigation / Liefernavigation
+[Progress](PROGRESS.md) · [Plan](PLAN.md) · [Handoff](HANDOFF.md) · [Handover](HANDOVER.md). 79 V / 21 I / 0 O; verified scopes are not production readiness. See the latest exact-revision receipts before promoting a phase.
