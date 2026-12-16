@@ -1,5 +1,5 @@
 # 100 phases / 100 Phasen
-Priority: core and contract safety before integration; verification before release. I = implemented source or document (not necessarily accepted), O = open. V = previously verified for the named scope in Waves 1–8; Wave 09 acceptance is recorded separately. I may mean a partial implementation (e.g. normative validation only for JSON Schema/OpenAPI, not all standards). Adapter source is not proof of external-tool execution. See EVIDENCE for executed checks.
+Priority: core and contract safety before integration; verification before release. I = implemented source or document (not necessarily accepted), O = open. V = previously verified for the named scope in Waves 1–9; Wave 10 acceptance is recorded separately. I may mean a partial implementation (e.g. normative validation only for JSON Schema/OpenAPI, not all standards). Adapter source is not proof of external-tool execution. See EVIDENCE for executed checks.
 
 | Phase | Area | Deliverable | Status |
 |---:|---|---|---|
@@ -57,7 +57,7 @@ Priority: core and contract safety before integration; verification before relea
 | 52 | Workflow Specifications | CI execution acceptance | V |
 | 53 | Workflow Specifications | Workflow schema | V |
 | 54 | Workflow Specifications | Workflow policy lint | V |
-| 55 | Workflow Specifications | Release rollback | I |
+| 55 | Workflow Specifications | Release rollback | V |
 | 56 | Code Generator | TypeScript structural output | V |
 | 57 | Code Generator | Generator injection guard | V |
 | 58 | Code Generator | TypeScript compile test | V |
@@ -77,7 +77,7 @@ Priority: core and contract safety before integration; verification before relea
 | 72 | Requirements Engineering | Acceptance text | V |
 | 73 | Requirements Engineering | Traceability matrix | V |
 | 74 | Requirements Engineering | Requirement dependencies | V |
-| 75 | Requirements Engineering | Acceptance dashboard | I |
+| 75 | Requirements Engineering | Acceptance dashboard | V |
 | 76 | Specification Registry | In-memory immutable versions | V |
 | 77 | Specification Registry | Snapshot isolation | V |
 | 78 | Specification Registry | Persistent database | V |
@@ -87,7 +87,7 @@ Priority: core and contract safety before integration; verification before relea
 | 82 | SPEC Studio | Local validate/generate UI source | V |
 | 83 | SPEC Studio | Browser acceptance | V |
 | 84 | SPEC Studio | React/Monaco studio | V |
-| 85 | SPEC Studio | Tauri desktop | I |
+| 85 | SPEC Studio | Tauri desktop | V |
 | 86 | SDK & CLI | ECMAScript module SDK | V |
 | 87 | SDK & CLI | Local CLI source | V |
 | 88 | SDK & CLI | CLI runtime acceptance | V |

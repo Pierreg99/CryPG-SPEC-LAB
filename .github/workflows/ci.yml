@@ -58,12 +58,12 @@ jobs:
       - run: npm --prefix studio-next run build -- --mode desktop
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/browser-smoke.py
-      - name: Resolve native desktop lock
+      - name: Verify committed native desktop lock
         run: |
           rustc --version
           python scripts/desktop-icon.py
-          if [ ! -f studio-next/src-tauri/Cargo.lock ]; then cargo generate-lockfile --manifest-path studio-next/src-tauri/Cargo.toml; fi
-          sha256sum studio-next/src-tauri/Cargo.lock
+          printf "%s  %s\n" d6ae6eb0eff358e24e5584af75297013a33afecb19e76068038c9d23871834a2 studio-next/src-tauri/Cargo.lock | sha256sum -c -
+          cargo metadata --locked --no-deps --format-version 1 --manifest-path studio-next/src-tauri/Cargo.toml >/dev/null
       - uses: actions/upload-artifact@v4
         with:
           name: desktop-cargo-lock
@@ -72,7 +72,7 @@ jobs:
       - name: Install Linux native desktop prerequisites
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev xvfb xauth xdotool dbus-x11
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev xvfb xauth xdotool dbus-x11 at-spi2-core
       - name: Build native Tauri with resolved lock
         run: |
           CARGO_BUILD_JOBS=2 CARGO_PROFILE_DEV_DEBUG=0 CARGO_INCREMENTAL=0 timeout 540s cargo build --locked --features custom-protocol --manifest-path studio-next/src-tauri/Cargo.toml
@@ -108,5 +108,9 @@ jobs:
       - run: |
           cc -Wall -Wextra -Werror -I rust/include rust/examples/capability_smoke.c -L rust/target/release -lcrypg_spec_native -o "$RUNNER_TEMP/capability-smoke"
           LD_LIBRARY_PATH="$PWD/rust/target/release" "$RUNNER_TEMP/capability-smoke"
+      - run: |
+          c++ -std=c++17 -Wall -Wextra -Werror -I rust/include rust/examples/capability_smoke.cpp -L rust/target/release -lcrypg_spec_native -o "$RUNNER_TEMP/capability-cpp"
+          LD_LIBRARY_PATH="$PWD/rust/target/release" "$RUNNER_TEMP/capability-cpp"
+          python3 rust/examples/capability_smoke.py rust/target/release/libcrypg_spec_native.so
       - run: node scripts/native-codegen-smoke.mjs
       - run: bash scripts/formal-ci.sh

@@ -1,0 +1,8 @@
+# Master Wave 10 / Etappe 10
+Repository renamed to Spec-OM (stable ID 1496942863). PR #5 externally merged, main 6fdaac4522df32425a26b8d6ac74634f48df0ded tree equals exact 9cc53b6 baseline.
+## Verified baseline
+[Run 49728360147](https://github.com/Pierreg99/Spec-OM/actions/runs/49728360147): 84 Node, 40 Python, 695 upstream schema tests (119 excluded), 6 Rust, 5 WASM, 5 C ABI, native codegen, strict TypeScript, local package, isolated rollback, Chromium/acceptance dashboard and real Linux Tauri build and Xvfb visible window/page-load gate all passed. npm audit zero. Runtime log artifact 16967166924 verified SHA-256 b25cc6bc6ca6e078d40870233ef8c23a40d3eb1329e9a4a62af27ae4e32c5181; contains SPEC_DESKTOP_LOCAL_PAGE_LOADED and AT-SPI/EGL warnings. Linux scope only.
+## Exact Cargo.lock
+Original artifact 16966549900 ZIP SHA-256 e8a6ff561e591ffdad5f0a5c792f866a262cb82aa651c71c9fc6b3fd002b26b7; independently extracted Cargo.lock 95,857 bytes, 378 package records, SHA-256 d6ae6eb0eff358e24e5584af75297013a33afecb19e76068038c9d23871834a2 matches CI output. Exact Git blob 90a25cfe7f42f5288571a77f7e01e51cfad00908 matches uploaded blob. No regeneration. CI now verifies digest and uses locked metadata/build. 
+## New gates
+C++ and Python ctypes consumers of actual Rust ABI, six additional pinned upstream fixture categories, targeted browser keyboard/contrast/landmark assertions and Linux AT-SPI package prerequisite. No claims of complete WCAG, GPU acceleration, Rust advisory audit, native Windows/macOS or normative conformance. New CI pending. Roadmap 79 V (scoped), 21 I, 0 O. Isolated rollback, dashboard and Linux desktop phases reconciled; published packages remain partial. No publication, deployment, paid AI calls or merge. Two jobs retained.

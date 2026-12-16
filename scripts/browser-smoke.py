@@ -69,6 +69,26 @@ try:
         expect(table.get_by_role("row").filter(has_text="REQ-2")).to_contain_text("BLOCKED")
         expect(page.get_by_role("status")).to_contain_text('"readyForReview": false')
         expect(table.get_by_role("columnheader",name="Status")).to_be_visible()
+        # Scoped accessibility gates on actual rendered controls and table.
+        assert page.locator("html").get_attribute("lang") in ("en","de")
+        assert page.get_by_role("main").count() == 1
+        expect(page.get_by_role("heading",level=1)).to_have_count(1)
+        validate_button=page.get_by_role("button",name="Validate",exact=True)
+        validate_button.focus()
+        expect(validate_button).to_be_focused()
+        page.keyboard.press("Enter")
+        expect(page.get_by_role("status")).to_contain_text('"readyForReview": false')
+        contrast=validate_button.evaluate("""e => {
+          function lum(s) {
+            const c=s.match(/[\\d.]+/g).slice(0,3).map(Number).map(v=>{
+              v/=255;return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4
+            });return c[0]*0.2126+c[1]*0.7152+c[2]*0.0722
+          }
+          const s=getComputedStyle(e),a=lum(s.color),b=lum(s.backgroundColor);
+          return (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05)
+        }""")
+        assert contrast>=4.5,contrast
+        print("Scoped accessibility: language, main landmark, heading, keyboard activation, button contrast passed")
         page.set_viewport_size({"width":390,"height":844})
         # Monaco's ResizeObserver relayout is asynchronous. Require the actual
         # viewport width invariant after layout settles, never hide overflow.
