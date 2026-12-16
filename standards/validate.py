@@ -15,6 +15,7 @@ from graphql import build_schema, parse, validate as gql_validate, validate_sche
 from google.protobuf import descriptor_pb2, descriptor_pool, message_factory, json_format
 from protocols import asyncapi_document, mcp_definition, mcp_tool_arguments
 from regex_profile import normalize_patterns
+from bounded_json import check_json, finite_float
 
 LIMIT = 1_048_576
 
@@ -39,7 +40,7 @@ def reject_constant(value):
     raise ValueError("Nonfinite JSON number: " + value)
 
 def load_json(path):
-    return json.loads(read(path), object_pairs_hook=pairs, parse_constant=reject_constant)
+    return check_json(json.loads(read(path), object_pairs_hook=pairs, parse_constant=reject_constant, parse_float=finite_float))
 
 def local_refs(node, depth=0, count=None, forbid_ids=False):
     if count is None:
@@ -71,6 +72,8 @@ def local_refs(node, depth=0, count=None, forbid_ids=False):
             local_refs(value, depth + 1, count, forbid_ids)
 
 def schema2020(schema, instance):
+    check_json(schema)
+    check_json(instance)
     local_refs(schema)
     # The default Registry has no external retrieval callback.
     schema = normalize_patterns(schema)

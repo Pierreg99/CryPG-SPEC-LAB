@@ -15,3 +15,8 @@ studio-next/src-tauri/target/
 
 studio-next/src-tauri/icons/icon.png
 desktop-smoke.log
+
+studio-next/src-tauri/icons/icon.ico
+desktop-portable.log
+rustsec-desktop.json
+rustsec-desktop.stderr.log

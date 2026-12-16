@@ -116,3 +116,76 @@ jobs:
           python3 rust/examples/capability_sdk_smoke.py rust/target/release/libcrypg_spec_native.so
       - run: node scripts/native-codegen-smoke.mjs
       - run: bash scripts/formal-ci.sh
+      - run: python3 scripts/rustsec-audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rustsec-desktop-audit
+          path: |
+            rustsec-desktop.json
+            rustsec-desktop.stderr.log
+          if-no-files-found: warn
+
+  desktop-windows:
+    runs-on: windows-2025
+    needs: checks
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/check-desktop-lock.py
+      - run: python scripts/desktop-icon.py
+      - run: npm --prefix studio-next ci --ignore-scripts --no-audit --no-fund
+      - run: npm --prefix studio-next run build -- --mode desktop
+      - run: cargo build --locked --features custom-protocol --manifest-path studio-next/src-tauri/Cargo.toml
+        env:
+          CARGO_BUILD_JOBS: '2'
+          CARGO_PROFILE_DEV_DEBUG: '0'
+          CARGO_INCREMENTAL: '0'
+      - run: cargo build --release --manifest-path rust/Cargo.toml
+      - run: python scripts/portable-native-smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desktop-windows-runtime
+          path: desktop-portable.log
+          if-no-files-found: warn
+  desktop-macos:
+    runs-on: macos-15
+    needs: [checks, desktop-windows]
+    if: ${{ !cancelled() && needs.checks.result == 'success' }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/check-desktop-lock.py
+      - run: python scripts/desktop-icon.py
+      - run: npm --prefix studio-next ci --ignore-scripts --no-audit --no-fund
+      - run: npm --prefix studio-next run build -- --mode desktop
+      - run: cargo build --locked --features custom-protocol --manifest-path studio-next/src-tauri/Cargo.toml
+        env:
+          CARGO_BUILD_JOBS: '2'
+          CARGO_PROFILE_DEV_DEBUG: '0'
+          CARGO_INCREMENTAL: '0'
+      - run: cargo build --release --manifest-path rust/Cargo.toml
+      - run: python scripts/portable-native-smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desktop-macos-runtime
+          path: desktop-portable.log
+          if-no-files-found: warn

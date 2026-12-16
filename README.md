@@ -118,3 +118,6 @@ Wave 04 npm replay: [committed lock](studio-next/package-lock.json) · [CI evide
 [Evidence](docs/WAVE-10.md) · [Original Cargo.lock](studio-next/src-tauri/Cargo.lock) · [C++ ABI](rust/examples/capability_smoke.cpp) · [Python ABI](rust/examples/capability_smoke.py). Linux native execution verified at Wave 09; locked replay pending.
 ## Wave 11 — corrective validation and native SDK
 [Evidence](docs/WAVE-11.md) · [Unicode regex profile](standards/regex_profile.py) · [Native Python SDK](rust/python/spec_lab.py). Locked desktop replay remains evidence-gated.
+
+## Wave 12 — staged platform and security acceptance
+[Evidence](docs/WAVE-12.md) · [RustSec gate](scripts/rustsec-audit.py) · [Portable native smoke](scripts/portable-native-smoke.py). Linux locked replay verified; Windows/macOS and advisory audit pending current CI.

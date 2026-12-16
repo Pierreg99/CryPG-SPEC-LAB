@@ -6,6 +6,7 @@ network requests, external providers or arbitrary tool registration.
 import json
 import sys
 from protocols import mcp_definition, mcp_tool_arguments
+from bounded_json import check_json, finite_float
 
 VERSION = "2026-07-28"
 MAX_LINE = 65536
@@ -117,8 +118,8 @@ def serve(source, sink):
             sink.flush()
             return 2
         try:
-            doc = json.loads(line.decode("utf-8"), object_pairs_hook=unique_pairs,
-                             parse_constant=reject_constant)
+            doc = check_json(json.loads(line.decode("utf-8"), object_pairs_hook=unique_pairs,
+                             parse_constant=reject_constant, parse_float=finite_float))
         except (UnicodeError, ValueError, RecursionError):
             out = checked_error(-32700, "Invalid JSON")
         else:
