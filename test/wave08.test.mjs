@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {checkHardware,checkEmbedded} from '../src/hardware.mjs';
+import {probeHost} from '../src/host-probe.mjs';
+import {migrationGuide} from '../src/migration-guide.mjs';
+import {acceptanceReport} from '../src/acceptance.mjs';
+import {rollbackPlan} from '../src/release-plan.mjs';
+const a='a'.repeat(40),b='b'.repeat(40);
+const spec={id:'review',version:'1.0.0',requirements:[{id:'REQ-1',text:'One',acceptance:'Test one'},{id:'REQ-2',text:'Two',acceptance:'Test two'}]};
+const links=[{requirement:'REQ-1',kind:'test',target:'t1'},{requirement:'REQ-2',kind:'test',target:'t2'},{requirement:'REQ-2',kind:'depends',target:'REQ-1'}];
+const receipts=[{test:'t1',revision:a,status:'PASS'},{test:'t2',revision:a,status:'PASS'}];
+test('hardware declared feature and memory contract',()=>{const profile={device:{id:'fixture',architecture:'x86_64',cpuCores:8,memoryMiB:8192,gpu:'fixture',apis:['vulkan'],embedded:false},cpu:{features:['avx2']},graphics:{features:['compute'],memoryMiB:4096}};const r={device:{minMemoryMiB:4096,minCpuCores:4,apis:['vulkan']},cpuFeatures:['avx2'],gpuFeatures:['compute'],minGpuMemoryMiB:2048};assert.equal(checkHardware(profile,r).valid,true);assert.equal(checkHardware(profile,{...r,minGpuMemoryMiB:8192}).valid,false)});
+test('embedded budgets reject resource and interface shortage',()=>{const p={flashKiB:1024,ramKiB:256,clockMHz:120,interfaces:['i2c']};const r={flashKiB:512,ramKiB:128,minClockMHz:100,interfaces:['i2c']};assert.equal(checkEmbedded(p,r).valid,true);assert.equal(checkEmbedded(p,{...r,interfaces:['spi']}).valid,false)});
+test('host probe reports actual allocation and does not invent GPU',()=>{const p=probeHost();assert.ok(p.logicalCpuAllocation>=1);assert.ok(p.reportedSystemMemoryMiB>=1);assert.equal(p.gpu.status,'NOT_RUN')});
+test('migration guide preserves review gate for removed requirements',()=>{const next={...spec,version:'1.1.0',requirements:[spec.requirements[0]]};assert.equal(migrationGuide(spec,next).valid,false);assert.equal(migrationGuide(spec,{...next,version:'2.0.0'}).reviewRequired,true)});
+test('acceptance uses only current revision and prerequisite success',()=>{assert.equal(acceptanceReport(spec,links,receipts,a).readyForReview,true);const r=acceptanceReport(spec,links,[{...receipts[0],revision:b},receipts[1]],a);assert.equal(r.counts.NOT_RUN,1);assert.equal(r.counts.BLOCKED,1);assert.equal(r.readyForReview,false)});
+test('acceptance rejects duplicate receipts and propagates failure',()=>{assert.throws(()=>acceptanceReport(spec,links,[...receipts,receipts[0]],a));assert.equal(acceptanceReport(spec,links,[{...receipts[0],status:'FAIL'},receipts[1]],a).counts.BLOCKED,1)});
+test('rollback requires digest and explicit approval and never executes',()=>{const current={version:'2.0.0',revision:a,sha256:'c'.repeat(64)},old={version:'1.0.0',revision:b,sha256:'d'.repeat(64)};assert.equal(rollbackPlan(current,old).status,'BLOCKED');assert.equal(rollbackPlan(current,old,{approved:true,verifiedDigest:'e'.repeat(64)}).status,'BLOCKED');const r=rollbackPlan(current,old,{approved:true,verifiedDigest:old.sha256});assert.equal(r.status,'REVIEW_REQUIRED');assert.equal(r.executed,false)});

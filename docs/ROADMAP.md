@@ -1,5 +1,5 @@
 # 100 phases / 100 Phasen
-Priority: core and contract safety before integration; verification before release. I = implemented source or document (not necessarily accepted), O = open. V = previously verified for the named scope in Waves 1–7; continuation acceptance is recorded separately. I may mean a partial implementation (e.g. normative validation only for JSON Schema/OpenAPI, not all standards). Adapter source is not proof of external-tool execution. See EVIDENCE for executed checks.
+Priority: core and contract safety before integration; verification before release. I = implemented source or document (not necessarily accepted), O = open. V = previously verified for the named scope in Waves 1–7; Wave 08 acceptance is recorded separately. I may mean a partial implementation (e.g. normative validation only for JSON Schema/OpenAPI, not all standards). Adapter source is not proof of external-tool execution. See EVIDENCE for executed checks.
 
 | Phase | Area | Deliverable | Status |
 |---:|---|---|---|
@@ -35,9 +35,9 @@ Priority: core and contract safety before integration; verification before relea
 | 30 | Schema Engineering | Reference resolution policy | V |
 | 31 | Hardware Specifications | Device schema | V |
 | 32 | Hardware Specifications | Hardware requirements | V |
-| 33 | Hardware Specifications | GPU/CPU profiles | O |
-| 34 | Hardware Specifications | Embedded contracts | O |
-| 35 | Hardware Specifications | Device validation | O |
+| 33 | Hardware Specifications | GPU/CPU profiles | I |
+| 34 | Hardware Specifications | Embedded contracts | I |
+| 35 | Hardware Specifications | Device validation | I |
 | 36 | Architecture Engineering | Core boundary architecture | I |
 | 37 | Architecture Engineering | Architecture diagram | I |
 | 38 | Architecture Engineering | ADRs | I |
@@ -52,16 +52,16 @@ Priority: core and contract safety before integration; verification before relea
 | 47 | Formal Verification | Counterexample traces | V |
 | 48 | Formal Verification | TLA+ adapter | V |
 | 49 | Formal Verification | Alloy adapter | V |
-| 50 | Formal Verification | Liveness verification | I |
+| 50 | Formal Verification | Liveness verification | V |
 | 51 | Workflow Specifications | CI workflow source | V |
 | 52 | Workflow Specifications | CI execution acceptance | V |
 | 53 | Workflow Specifications | Workflow schema | V |
 | 54 | Workflow Specifications | Workflow policy lint | V |
-| 55 | Workflow Specifications | Release rollback | O |
+| 55 | Workflow Specifications | Release rollback | I |
 | 56 | Code Generator | TypeScript structural output | V |
 | 57 | Code Generator | Generator injection guard | V |
-| 58 | Code Generator | TypeScript compile test | O |
-| 59 | Code Generator | Rust/Python generation | I |
+| 58 | Code Generator | TypeScript compile test | I |
+| 59 | Code Generator | Rust/Python generation | V |
 | 60 | Code Generator | Golden fixtures | V |
 | 61 | Contract Testing | Positive cases | V |
 | 62 | Contract Testing | Negative malformed inputs | V |
@@ -72,12 +72,12 @@ Priority: core and contract safety before integration; verification before relea
 | 67 | Compatibility Engine | Removed and changed review gate | V |
 | 68 | Compatibility Engine | Schema compatibility | V |
 | 69 | Compatibility Engine | Semver policy | V |
-| 70 | Compatibility Engine | Migration guidance | O |
+| 70 | Compatibility Engine | Migration guidance | I |
 | 71 | Requirements Engineering | Requirement identity | V |
 | 72 | Requirements Engineering | Acceptance text | V |
 | 73 | Requirements Engineering | Traceability matrix | V |
 | 74 | Requirements Engineering | Requirement dependencies | V |
-| 75 | Requirements Engineering | Acceptance dashboard | O |
+| 75 | Requirements Engineering | Acceptance dashboard | I |
 | 76 | Specification Registry | In-memory immutable versions | V |
 | 77 | Specification Registry | Snapshot isolation | V |
 | 78 | Specification Registry | Persistent database | V |
@@ -87,15 +87,15 @@ Priority: core and contract safety before integration; verification before relea
 | 82 | SPEC Studio | Local validate/generate UI source | V |
 | 83 | SPEC Studio | Browser acceptance | V |
 | 84 | SPEC Studio | React/Monaco studio | V |
-| 85 | SPEC Studio | Tauri desktop | O |
+| 85 | SPEC Studio | Tauri desktop | I |
 | 86 | SDK & CLI | ECMAScript module SDK | V |
 | 87 | SDK & CLI | Local CLI source | V |
 | 88 | SDK & CLI | CLI runtime acceptance | V |
 | 89 | SDK & CLI | Rust/WASM SDK | I |
-| 90 | SDK & CLI | Published packages | O |
+| 90 | SDK & CLI | Published packages | I |
 | 91 | Engineering Masterclass | Bilingual starter exercises | I |
 | 92 | Engineering Masterclass | Hypervisual README and CTAs | I |
-| 93 | Engineering Masterclass | Full standards curriculum | O |
+| 93 | Engineering Masterclass | Full standards curriculum | I |
 | 94 | Engineering Masterclass | Advanced hands-on labs | I |
 | 95 | Engineering Masterclass | Accessibility/link acceptance | I |
 | 96 | Agent Engineering | Bounded role definitions | I |

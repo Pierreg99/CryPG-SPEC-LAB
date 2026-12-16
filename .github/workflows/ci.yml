@@ -21,6 +21,10 @@ jobs:
           node-version: '22'
       - run: npm run check
       - run: npm test
+      - run: node scripts/package-smoke.mjs
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/spec-ts" --ignore-scripts --no-audit --no-fund --save-exact typescript@5.9.3
+          node scripts/typescript-smoke.mjs "$RUNNER_TEMP/spec-ts/node_modules/typescript/lib/tsc.js"
       - run: |
           node src/cli.mjs spec examples/spec.json
           node src/cli.mjs validate examples/spec.json examples/input.json
@@ -50,6 +54,7 @@ jobs:
       - run: npm --prefix studio-next ci --ignore-scripts --no-audit --no-fund
       - run: npm --prefix studio-next audit --audit-level=high
       - run: npm --prefix studio-next run build
+      - run: npm --prefix studio-next run build -- --mode desktop
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/browser-smoke.py
       - uses: actions/upload-artifact@v4

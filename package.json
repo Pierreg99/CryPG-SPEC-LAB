@@ -23,11 +23,20 @@
     "./evaluation": "./src/evaluation.mjs",
     "./registry-access": "./src/registry-access.mjs",
     "./agent-runtime": "./src/agent-runtime.mjs",
-    "./native-codegen": "./src/native-codegen.mjs"
+    "./native-codegen": "./src/native-codegen.mjs",
+    "./hardware": "./src/hardware.mjs",
+    "./host-probe": "./src/host-probe.mjs",
+    "./migration-guide": "./src/migration-guide.mjs",
+    "./acceptance": "./src/acceptance.mjs",
+    "./release-plan": "./src/release-plan.mjs"
   },
   "scripts": {
     "test": "node --test",
     "check": "node scripts/check.mjs",
     "spec": "node src/cli.mjs"
-  }
+  },
+  "files": [
+    "src/*.mjs",
+    "README.md"
+  ]
 }
