@@ -81,3 +81,16 @@ Use the Quickstart in README. Full standards courses, formal languages, hardware
 | 48 Official schema suite | Verify Git blobs and run dialect-filtered cases | Upstream-Hashes und Dialekt-Testfälle prüfen |
 | 49 Native DTOs | Compile and execute generated Rust/Python | Generierten Rust-/Python-Code ausführen |
 | 50 Formal liveness | Compare fair and unfair approval model | Faires Modell und Gegenbeispiel vergleichen |
+
+## Wave 08 / Delivery lab
+| Module | EN exercise | DE Übung |
+|---|---|---|
+| 51 Hardware | Compare CPU/GPU features and memory | CPU-/GPU-Merkmale und Speicher vergleichen |
+| 52 Embedded | Reject insufficient RAM and interfaces | Fehlenden RAM und Schnittstellen erkennen |
+| 53 Host observation | Distinguish measured host values from declarations | Messwerte und deklarierte Werte trennen |
+| 54 Migration | Review removed requirements and semver | Entfernte Anforderungen und Semver prüfen |
+| 55 Acceptance | Reject stale evidence and blocked dependencies | Veraltete Nachweise und Blocker erkennen |
+| 56 Release rehearsal | Require checksum and approval, never auto-deploy | Prüfsumme und Freigabe vor Rollback prüfen |
+| 57 TypeScript | Compile generated type with expected negative cases | Generierten Typ mit Negativfällen kompilieren |
+| 58 Package | Install private tarball offline and import SDK | Privates Paket lokal installieren |
+| 59 Desktop | Build relative assets; check platform prerequisites | Desktop-Assets und Plattformvoraussetzungen prüfen |

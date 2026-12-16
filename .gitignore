@@ -9,3 +9,6 @@ __pycache__/
 studio-next/dist/
 
 .cache/standards/
+
+studio-next/dist-desktop/
+studio-next/src-tauri/target/

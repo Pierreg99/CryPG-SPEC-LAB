@@ -22,3 +22,5 @@ See [Wave 03](WAVE-03.md). Prior Wave 2 results are in [PR evidence](https://git
 
 ## Wave 07 continuation
 Baseline 49725897122 fully passed. [Evidence and scope](WAVE-07-CONTINUATION.md). New gates require exact-head CI.
+## Wave 08
+[Scope and baseline evidence](WAVE-08.md). New CI pending. No native Tauri execution or package publication claimed.
