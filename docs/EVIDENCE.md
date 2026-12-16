@@ -15,3 +15,10 @@ See [Wave 03](WAVE-03.md). Prior Wave 2 results are in [PR evidence](https://git
 [Detailed audit and source pins](WAVE-04.md). Baseline run 49450228889 retained all 61 Node, 9 Python, 6 Rust, 5 WASM checks and actual TLC/Alloy execution. Studio build failed on private Monaco imports. New source changes require exact-head CI.
 ## Wave 05
 [Wave 04 closure and Wave 05 scope](WAVE-05.md). Browser and native/formal jobs of a2b7163 passed. New protocol integration tests require new-head CI.
+## Wave 06
+[Baseline acceptance and bounded implementation](WAVE-06.md). Exact Wave 05 CI passed; new-head test execution pending.
+## Wave 07
+[Baseline and current scoped implementation](WAVE-07.md). Wave 06 CI passed; current-head acceptance pending.
+
+## Wave 07 continuation
+Baseline 49725897122 fully passed. [Evidence and scope](WAVE-07-CONTINUATION.md). New gates require exact-head CI.

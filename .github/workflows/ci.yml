@@ -42,7 +42,9 @@ jobs:
       - run: |
           python -m pip install --only-binary=:all: -r standards/requirements.lock.txt
           python -m pip check
+      - run: python standards/workflow_policy.py .github/workflows/ci.yml
       - run: python scripts/fetch-standard-schemas.py
+      - run: python standards/run_upstream_suite.py
       - run: python -m unittest discover -s standards -p 'test_*.py' -v
       - run: python -m pip freeze > resolved-python.txt
       - run: npm --prefix studio-next ci --ignore-scripts --no-audit --no-fund
@@ -75,4 +77,5 @@ jobs:
       - run: |
           cc -Wall -Wextra -Werror -I rust/include rust/examples/capability_smoke.c -L rust/target/release -lcrypg_spec_native -o "$RUNNER_TEMP/capability-smoke"
           LD_LIBRARY_PATH="$PWD/rust/target/release" "$RUNNER_TEMP/capability-smoke"
+      - run: node scripts/native-codegen-smoke.mjs
       - run: bash scripts/formal-ci.sh

@@ -57,3 +57,27 @@ Use the Quickstart in README. Full standards courses, formal languages, hardware
 | 36 MCP stdio | Run subprocess discovery/list/echo test; send unsupported version | Discovery, Liste, Echo und falsche Version prüfen |
 | 37 AsyncAPI links | Break operation channel/message reference; inspect rejection | Kanal-/Nachrichtenreferenz absichtlich ungültig machen |
 | 38 Bounded transport | Send malformed, duplicate or oversized frame | Fehlerhafte, doppelte und zu große Nachrichten prüfen |
+
+## Wave 06 / Engineering contracts
+| Module | EN exercise | DE Übung |
+|---|---|---|
+| 39 Import | Normalize equivalent JSON and YAML, reopen SQLite | JSON/YAML normalisieren und Registry erneut öffnen |
+| 40 Architecture | Introduce a dependency cycle and layer violation | Zyklus und Schichtverletzung erkennen |
+| 41 Draft evaluation | Change draft text and falsely mark accepted | Veränderten Entwurf und falsche Abnahme erkennen |
+| 42 Workflow policy | Reject elevated permissions and unbounded runner | Überhöhte Rechte und fehlende Limits erkennen |
+| 43 Property tests | Replay deterministic seeds | Reproduzierbare Zufallsfälle prüfen |
+
+## Wave 07 / Local runtime security
+| Module | EN exercise | DE Übung |
+|---|---|---|
+| 44 HTTP | Test authenticated loopback requests and wrong Host | Loopback-Anfrage und falschen Host prüfen |
+| 45 Registry roles | Reader denied write, writer creates version | Leser-/Schreiberrechte prüfen |
+| 46 Agent roles | Run approved local mission with step budget | Lokale Rollen mit Schrittbudget ausführen |
+| 47 Schema dialect | Test prefixItems, contains, dynamicRef | Dialektmerkmale und lokale Referenzen prüfen |
+
+## Wave 07 continuation
+| Module | EN exercise | DE Übung |
+|---|---|---|
+| 48 Official schema suite | Verify Git blobs and run dialect-filtered cases | Upstream-Hashes und Dialekt-Testfälle prüfen |
+| 49 Native DTOs | Compile and execute generated Rust/Python | Generierten Rust-/Python-Code ausführen |
+| 50 Formal liveness | Compare fair and unfair approval model | Faires Modell und Gegenbeispiel vergleichen |

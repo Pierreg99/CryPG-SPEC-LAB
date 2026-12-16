@@ -5,6 +5,7 @@ OpenAPI is document validation, not live API or semantic certification.
 import json
 from pathlib import Path
 import sys
+from itertools import islice
 import yaml
 from lxml import etree
 from jsonschema import Draft202012Validator
@@ -72,8 +73,9 @@ def schema2020(schema, instance):
     local_refs(schema)
     # The default Registry has no external retrieval callback.
     Draft202012Validator.check_schema(schema)
-    errors = list(Draft202012Validator(schema, registry=Registry()).iter_errors(instance))
+    errors = list(islice(Draft202012Validator(schema, registry=Registry()).iter_errors(instance), 51))
     return {"valid": not errors, "issues": [e.message[:500] for e in errors[:50]],
+            "truncated": len(errors) > 50,
             "scope": "Draft 2020-12; format annotations; local references only"}
 
 def openapi(doc):

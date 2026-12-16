@@ -1,27 +1,27 @@
 # 100 phases / 100 Phasen
-Priority: core and contract safety before integration; verification before release. I = implemented source or document (not necessarily accepted), O = open. V = previously verified for the named scope in Waves 1–4; Wave 5 acceptance is recorded separately. I may mean a partial implementation (e.g. normative validation only for JSON Schema/OpenAPI, not all standards). Adapter source is not proof of external-tool execution. See EVIDENCE for executed checks.
+Priority: core and contract safety before integration; verification before release. I = implemented source or document (not necessarily accepted), O = open. V = previously verified for the named scope in Waves 1–7; continuation acceptance is recorded separately. I may mean a partial implementation (e.g. normative validation only for JSON Schema/OpenAPI, not all standards). Adapter source is not proof of external-tool execution. See EVIDENCE for executed checks.
 
 | Phase | Area | Deliverable | Status |
 |---:|---|---|---|
 | 1 | Specification Core | Spec identity and stable version | V |
 | 2 | Specification Core | Unique requirements and acceptance | V |
 | 3 | Specification Core | Strict schema subset | V |
-| 4 | Specification Core | Persistent spec parser | O |
-| 5 | Specification Core | Cross-format normalization | O |
+| 4 | Specification Core | Persistent spec parser | V |
+| 5 | Specification Core | Cross-format normalization | V |
 | 6 | AI Specification Engine | Offline requirement drafts | V |
 | 7 | AI Specification Engine | Provider interface | V |
 | 8 | AI Specification Engine | Structured generation | V |
 | 9 | AI Specification Engine | Cost controls | V |
-| 10 | AI Specification Engine | AI evaluation | O |
+| 10 | AI Specification Engine | AI evaluation | I |
 | 11 | API Engineering | OpenAPI structural inspector | V |
 | 12 | API Engineering | AsyncAPI structural inspector | V |
 | 13 | API Engineering | GraphQL contracts | V |
 | 14 | API Engineering | Full normative validation | I |
-| 15 | API Engineering | API runtime integration | O |
+| 15 | API Engineering | API runtime integration | V |
 | 16 | MCP Specifications | Tool manifest structural inspector | V |
 | 17 | MCP Specifications | Duplicate tool rejection | V |
 | 18 | MCP Specifications | Resources and prompts | I |
-| 19 | MCP Specifications | Protocol runtime | I |
+| 19 | MCP Specifications | Protocol runtime | V |
 | 20 | MCP Specifications | Conformance tests | I |
 | 21 | Database Specifications | Data model spec | V |
 | 22 | Database Specifications | Migration contracts | V |
@@ -31,7 +31,7 @@ Priority: core and contract safety before integration; verification before relea
 | 26 | Schema Engineering | Scalar and object validation | V |
 | 27 | Schema Engineering | Array and enum validation | V |
 | 28 | Schema Engineering | XML/YAML/Protobuf | V |
-| 29 | Schema Engineering | Full JSON Schema dialect | O |
+| 29 | Schema Engineering | Full JSON Schema dialect | I |
 | 30 | Schema Engineering | Reference resolution policy | V |
 | 31 | Hardware Specifications | Device schema | V |
 | 32 | Hardware Specifications | Hardware requirements | V |
@@ -41,33 +41,33 @@ Priority: core and contract safety before integration; verification before relea
 | 36 | Architecture Engineering | Core boundary architecture | I |
 | 37 | Architecture Engineering | Architecture diagram | I |
 | 38 | Architecture Engineering | ADRs | I |
-| 39 | Architecture Engineering | Dependency graph | O |
-| 40 | Architecture Engineering | Architecture lint | O |
+| 39 | Architecture Engineering | Dependency graph | V |
+| 40 | Architecture Engineering | Architecture lint | V |
 | 41 | Security Specifications | Role allowlist and negative test | V |
 | 42 | Security Specifications | Local security policy | I |
 | 43 | Security Specifications | Threat model | I |
-| 44 | Security Specifications | Fuzz testing | O |
-| 45 | Security Specifications | Authentication integration | O |
+| 44 | Security Specifications | Fuzz testing | I |
+| 45 | Security Specifications | Authentication integration | V |
 | 46 | Formal Verification | Finite graph reachability | V |
 | 47 | Formal Verification | Counterexample traces | V |
 | 48 | Formal Verification | TLA+ adapter | V |
 | 49 | Formal Verification | Alloy adapter | V |
-| 50 | Formal Verification | Liveness verification | O |
+| 50 | Formal Verification | Liveness verification | I |
 | 51 | Workflow Specifications | CI workflow source | V |
 | 52 | Workflow Specifications | CI execution acceptance | V |
-| 53 | Workflow Specifications | Workflow schema | O |
-| 54 | Workflow Specifications | Workflow policy lint | O |
+| 53 | Workflow Specifications | Workflow schema | V |
+| 54 | Workflow Specifications | Workflow policy lint | V |
 | 55 | Workflow Specifications | Release rollback | O |
 | 56 | Code Generator | TypeScript structural output | V |
 | 57 | Code Generator | Generator injection guard | V |
 | 58 | Code Generator | TypeScript compile test | O |
-| 59 | Code Generator | Rust/Python generation | O |
+| 59 | Code Generator | Rust/Python generation | I |
 | 60 | Code Generator | Golden fixtures | V |
 | 61 | Contract Testing | Positive cases | V |
 | 62 | Contract Testing | Negative malformed inputs | V |
 | 63 | Contract Testing | CLI end-to-end acceptance | V |
-| 64 | Contract Testing | Protocol integration | I |
-| 65 | Contract Testing | Fuzz and property tests | O |
+| 64 | Contract Testing | Protocol integration | V |
+| 65 | Contract Testing | Fuzz and property tests | V |
 | 66 | Compatibility Engine | Requirement diff | V |
 | 67 | Compatibility Engine | Removed and changed review gate | V |
 | 68 | Compatibility Engine | Schema compatibility | V |
@@ -82,7 +82,7 @@ Priority: core and contract safety before integration; verification before relea
 | 77 | Specification Registry | Snapshot isolation | V |
 | 78 | Specification Registry | Persistent database | V |
 | 79 | Specification Registry | Search and metadata | V |
-| 80 | Specification Registry | Access controls | O |
+| 80 | Specification Registry | Access controls | V |
 | 81 | SPEC Studio | Static JSON editor source | V |
 | 82 | SPEC Studio | Local validate/generate UI source | V |
 | 83 | SPEC Studio | Browser acceptance | V |
@@ -100,6 +100,6 @@ Priority: core and contract safety before integration; verification before relea
 | 95 | Engineering Masterclass | Accessibility/link acceptance | I |
 | 96 | Agent Engineering | Bounded role definitions | I |
 | 97 | Agent Engineering | Evidence policy | I |
-| 98 | Agent Engineering | Agent runtime | O |
-| 99 | Agent Engineering | Multi-agent orchestration | O |
-| 100 | Agent Engineering | Budget and approval enforcement | O |
+| 98 | Agent Engineering | Agent runtime | V |
+| 99 | Agent Engineering | Multi-agent orchestration | V |
+| 100 | Agent Engineering | Budget and approval enforcement | V |
