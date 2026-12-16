@@ -12,3 +12,6 @@ studio-next/dist/
 
 studio-next/dist-desktop/
 studio-next/src-tauri/target/
+
+studio-next/src-tauri/icons/icon.png
+desktop-smoke.log

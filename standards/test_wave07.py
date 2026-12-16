@@ -43,6 +43,21 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(self.send(self.request("tools/list"),{"MCP-Protocol-Version":"wrong"})[0],400)
         self.assertEqual(self.send(self.request("tools/list"),{"Content-Type":"text/plain"})[0],415)
         self.assertEqual(self.send(None,method="GET")[0],405)
+    def test_http_duplicate_security_headers(self):
+        body=json.dumps(self.request("tools/list")).encode()
+        defaults={"Host":f"127.0.0.1:{self.server.server_port}","Authorization":"Bearer "+TOKEN,"Content-Type":"application/json","MCP-Protocol-Version":VERSION}
+        for header in defaults:
+            c=http.client.HTTPConnection("127.0.0.1",self.server.server_port,timeout=5)
+            try:
+                c.putrequest("POST","/mcp",skip_host=True)
+                for key,value in defaults.items(): c.putheader(key,value)
+                c.putheader(header,defaults[header])
+                c.putheader("Content-Length",str(len(body)))
+                c.endheaders(body)
+                response=c.getresponse()
+                self.assertEqual(response.status,400,header)
+                response.read()
+            finally: c.close()
     def test_http_notification(self):
         status,body=self.send({"jsonrpc":"2.0","method":"notifications/cancelled","params":{"requestId":1}})
         self.assertEqual((status,body),(202,None))

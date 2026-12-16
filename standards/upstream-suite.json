@@ -6,6 +6,26 @@
     "const": "7a943a16860d675dcdde9cf92f07c52e6cab7ba6",
     "required": "41a390767dbe796cef63324b106223c596db2981",
     "contains": "0353a217671d7b4ad9792c9aa5363669702c7e34",
-    "if-then-else": "6f3f9d3d8f8afc154b72635c8fc09664876e19d9"
+    "if-then-else": "6f3f9d3d8f8afc154b72635c8fc09664876e19d9",
+    "additionalProperties": "8ab69c9602c328c53339b3412d79d6b8744c0a68",
+    "allOf": "8d25f3fa54601f6f5b1d6037bc251a59245b23a5",
+    "anyOf": "46630035e2fde1fdf2ed6187b14ba76a8f094040",
+    "boolean_schema": "fd4d6a5ff48eefbda94f2f20a35ca13e58c49abe",
+    "dependentRequired": "4912458aed4248051f4c33a7fcd9bcd5ff382d4c",
+    "dependentSchemas": "33b747452715cb685d7acfa041a71fea53f40df7",
+    "enum": "de6c9c09643cf1a01c8f6be52eb4aaaf80cd8f47",
+    "maxItems": "61ae8fa20805320f00376b519450748992049f50",
+    "maxLength": "7edec23b5dc04cdfb2c442a51b23d6b42e0f3a82",
+    "maxProperties": "3d44c62b68eca3fe62b89b1313e76aa58c4b8cf0",
+    "maximum": "13ba8ab14514fec664398745064732370ae3059c",
+    "minItems": "34aab8cbec249dc58c5cf537577d0eeb3969669e",
+    "minLength": "da44396da8cf43b8dab47dfb6b912140495090aa",
+    "minProperties": "84262cd488644aa5ebb87ccd74a74b689467c09a",
+    "minimum": "b328c48628c2db3d56d773148a1bee4ad6743517",
+    "not": "6cabf02c88559e72192c99d0b222596873836c2e",
+    "oneOf": "3fafa8f4b476718a4b93e8fcc19dcc13b1e9f92d",
+    "properties": "82f110cfdbe74cb3ca614fbfb7008922391e0c42",
+    "propertyNames": "422c9138f645fbb084ad1665c92286263b9bb2e9",
+    "uniqueItems": "814acb8b6604df42c993b0ddb5409a25e944aa4a"
   }
 }

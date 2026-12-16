@@ -30,6 +30,9 @@ def create_server(token, port=0):
         def do_DELETE(self): self.reply(405)
         def do_POST(self):
             if self.path!="/mcp": return self.reply(404)
+            # Reject ambiguous security-sensitive singleton headers before interpretation.
+            for name in ("Host","Authorization","Content-Type","MCP-Protocol-Version"):
+                if len(self.headers.get_all(name) or [])>1: return self.reply(400)
             if self.headers.get("Host") not in (f"127.0.0.1:{self.server.server_port}","127.0.0.1"):
                 return self.reply(403)
             if self.headers.get("Origin") is not None: return self.reply(403)

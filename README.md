@@ -19,7 +19,7 @@ From explicit requirements to reproducible evidence. / Von Anforderungen zu übe
 
 | Verified previously | Source implemented | Open |
 |---:|---:|---:|
-| 72/100 | 28/100 | 0/100 |
+| 76/100 | 24/100 | 0/100 |
 
 V is prior verified scope, I is source/documentation pending acceptance, O is open. Current results: [PR #1](https://github.com/Pierreg99/CryPG-SPEC-LAB/pull/1). No production release.
 
@@ -112,3 +112,5 @@ Wave 04 npm replay: [committed lock](studio-next/package-lock.json) · [CI evide
 [Evidence](docs/WAVE-07-CONTINUATION.md) · [Official test-suite pins](standards/upstream-suite.json) · [Native codegen](src/native-codegen.mjs) · [Liveness model](formal/ApprovalLiveness.cfg). New gates pending CI.
 ## Wave 08 — Delivery contracts
 [Evidence](docs/WAVE-08.md) · [Hardware](src/hardware.mjs) · [Migration](src/migration-guide.mjs) · [Acceptance dashboard](src/acceptance.mjs) · [Rollback plan](src/release-plan.mjs) · [Desktop source](studio-next/src-tauri/) · [Local package smoke](scripts/package-smoke.mjs). No release or publication authorization implied.
+## Wave 09 — Acceptance engineering
+[Evidence](docs/WAVE-09.md) · [Native desktop smoke](scripts/desktop-smoke.sh) · [Isolated rollback](scripts/rollback-smoke.mjs) · [Official schema fixture pins](standards/upstream-suite.json). Native build and lock replay require actual CI evidence; no publication.
