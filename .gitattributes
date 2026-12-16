@@ -1,0 +1,2 @@
+# Preserve the original CI artifact byte-for-byte, including LF, on all hosts.
+/studio-next/src-tauri/Cargo.lock -text

@@ -48,6 +48,7 @@ jobs:
           python -m pip install --only-binary=:all: -r standards/requirements.lock.txt
           python -m pip check
       - run: python scripts/check-desktop-lock.py
+      - run: python scripts/test-lock-checkout.py
       - run: python standards/workflow_policy.py .github/workflows/ci.yml
       - run: python scripts/fetch-standard-schemas.py
       - run: python standards/run_upstream_suite.py

@@ -33,3 +33,6 @@ Baseline 49725897122 fully passed. [Evidence and scope](WAVE-07-CONTINUATION.md)
 
 ## Wave 12
 [Wave 11 completed and staged acceptance gates](WAVE-12.md). New CI pending.
+
+## Wave 12 continuation
+See [verified Linux/macOS, RustSec and Windows checkout diagnosis](WAVE-12.md). Windows byte-preservation correction requires exact-head replay.
