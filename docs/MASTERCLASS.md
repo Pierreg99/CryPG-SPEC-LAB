@@ -74,3 +74,10 @@ Use the Quickstart in README. Full standards courses, formal languages, hardware
 | 45 Registry roles | Reader denied write, writer creates version | Leser-/Schreiberrechte prüfen |
 | 46 Agent roles | Run approved local mission with step budget | Lokale Rollen mit Schrittbudget ausführen |
 | 47 Schema dialect | Test prefixItems, contains, dynamicRef | Dialektmerkmale und lokale Referenzen prüfen |
+
+## Wave 07 continuation
+| Module | EN exercise | DE Übung |
+|---|---|---|
+| 48 Official schema suite | Verify Git blobs and run dialect-filtered cases | Upstream-Hashes und Dialekt-Testfälle prüfen |
+| 49 Native DTOs | Compile and execute generated Rust/Python | Generierten Rust-/Python-Code ausführen |
+| 50 Formal liveness | Compare fair and unfair approval model | Faires Modell und Gegenbeispiel vergleichen |

@@ -22,7 +22,8 @@
     "./architecture": "./src/architecture.mjs",
     "./evaluation": "./src/evaluation.mjs",
     "./registry-access": "./src/registry-access.mjs",
-    "./agent-runtime": "./src/agent-runtime.mjs"
+    "./agent-runtime": "./src/agent-runtime.mjs",
+    "./native-codegen": "./src/native-codegen.mjs"
   },
   "scripts": {
     "test": "node --test",

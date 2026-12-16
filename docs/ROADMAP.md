@@ -1,5 +1,5 @@
 # 100 phases / 100 Phasen
-Priority: core and contract safety before integration; verification before release. I = implemented source or document (not necessarily accepted), O = open. V = previously verified for the named scope in Waves 1–6; Wave 7 acceptance is recorded separately. I may mean a partial implementation (e.g. normative validation only for JSON Schema/OpenAPI, not all standards). Adapter source is not proof of external-tool execution. See EVIDENCE for executed checks.
+Priority: core and contract safety before integration; verification before release. I = implemented source or document (not necessarily accepted), O = open. V = previously verified for the named scope in Waves 1–7; continuation acceptance is recorded separately. I may mean a partial implementation (e.g. normative validation only for JSON Schema/OpenAPI, not all standards). Adapter source is not proof of external-tool execution. See EVIDENCE for executed checks.
 
 | Phase | Area | Deliverable | Status |
 |---:|---|---|---|
@@ -17,7 +17,7 @@ Priority: core and contract safety before integration; verification before relea
 | 12 | API Engineering | AsyncAPI structural inspector | V |
 | 13 | API Engineering | GraphQL contracts | V |
 | 14 | API Engineering | Full normative validation | I |
-| 15 | API Engineering | API runtime integration | I |
+| 15 | API Engineering | API runtime integration | V |
 | 16 | MCP Specifications | Tool manifest structural inspector | V |
 | 17 | MCP Specifications | Duplicate tool rejection | V |
 | 18 | MCP Specifications | Resources and prompts | I |
@@ -47,12 +47,12 @@ Priority: core and contract safety before integration; verification before relea
 | 42 | Security Specifications | Local security policy | I |
 | 43 | Security Specifications | Threat model | I |
 | 44 | Security Specifications | Fuzz testing | I |
-| 45 | Security Specifications | Authentication integration | I |
+| 45 | Security Specifications | Authentication integration | V |
 | 46 | Formal Verification | Finite graph reachability | V |
 | 47 | Formal Verification | Counterexample traces | V |
 | 48 | Formal Verification | TLA+ adapter | V |
 | 49 | Formal Verification | Alloy adapter | V |
-| 50 | Formal Verification | Liveness verification | O |
+| 50 | Formal Verification | Liveness verification | I |
 | 51 | Workflow Specifications | CI workflow source | V |
 | 52 | Workflow Specifications | CI execution acceptance | V |
 | 53 | Workflow Specifications | Workflow schema | V |
@@ -61,7 +61,7 @@ Priority: core and contract safety before integration; verification before relea
 | 56 | Code Generator | TypeScript structural output | V |
 | 57 | Code Generator | Generator injection guard | V |
 | 58 | Code Generator | TypeScript compile test | O |
-| 59 | Code Generator | Rust/Python generation | O |
+| 59 | Code Generator | Rust/Python generation | I |
 | 60 | Code Generator | Golden fixtures | V |
 | 61 | Contract Testing | Positive cases | V |
 | 62 | Contract Testing | Negative malformed inputs | V |
@@ -82,7 +82,7 @@ Priority: core and contract safety before integration; verification before relea
 | 77 | Specification Registry | Snapshot isolation | V |
 | 78 | Specification Registry | Persistent database | V |
 | 79 | Specification Registry | Search and metadata | V |
-| 80 | Specification Registry | Access controls | I |
+| 80 | Specification Registry | Access controls | V |
 | 81 | SPEC Studio | Static JSON editor source | V |
 | 82 | SPEC Studio | Local validate/generate UI source | V |
 | 83 | SPEC Studio | Browser acceptance | V |
@@ -100,6 +100,6 @@ Priority: core and contract safety before integration; verification before relea
 | 95 | Engineering Masterclass | Accessibility/link acceptance | I |
 | 96 | Agent Engineering | Bounded role definitions | I |
 | 97 | Agent Engineering | Evidence policy | I |
-| 98 | Agent Engineering | Agent runtime | I |
-| 99 | Agent Engineering | Multi-agent orchestration | I |
-| 100 | Agent Engineering | Budget and approval enforcement | I |
+| 98 | Agent Engineering | Agent runtime | V |
+| 99 | Agent Engineering | Multi-agent orchestration | V |
+| 100 | Agent Engineering | Budget and approval enforcement | V |

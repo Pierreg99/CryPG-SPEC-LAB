@@ -19,7 +19,7 @@ From explicit requirements to reproducible evidence. / Von Anforderungen zu übe
 
 | Verified previously | Source implemented | Open |
 |---:|---:|---:|
-| 64/100 | 24/100 | 12/100 |
+| 70/100 | 20/100 | 10/100 |
 
 V is prior verified scope, I is source/documentation pending acceptance, O is open. Current results: [PR #1](https://github.com/Pierreg99/CryPG-SPEC-LAB/pull/1). No production release.
 
@@ -89,7 +89,7 @@ flowchart TD
 
 ## Boundaries / Grenzen
 
-JSON Schema, OpenAPI, AsyncAPI and MCP remain limited subset/structural checks, not normative certification. No physical hardware probing, real paid AI provider, multi-user authentication, full Rust engine, React/Monaco or Tauri app. TLC/Alloy models and adapters require actual trusted external tool execution. Native/WASM is a small compatibility primitive. Browser acceptance and release gates are separate. No automatic merge.
+JSON Schema, OpenAPI, AsyncAPI and MCP remain limited subset/structural checks, not normative certification. No physical hardware probing, real paid AI provider, multi-user authentication, full Rust engine or Tauri app. React/Monaco browser smoke is verified. TLC/Alloy models and adapters require actual trusted external tool execution. Native/WASM is a small compatibility primitive. Browser acceptance and release gates are separate. No automatic merge.
 
 ## Wave 03 — Standards and Studio Next
 - [Standards engine](standards/): Draft 2020-12, OpenAPI document validation, GraphQL SDL/query, restricted YAML, XSD 1.0, Protobuf descriptor roundtrip.
@@ -107,3 +107,6 @@ Wave 04 npm replay: [committed lock](studio-next/package-lock.json) · [CI evide
 [Engineering evidence](docs/WAVE-06.md) · [Cross-format import](standards/spec_import.py) · [Workflow policy](standards/workflow_policy.py) · [Architecture graph](src/architecture.mjs) · [Offline evaluation](src/evaluation.mjs).
 ## Wave 07
 [Evidence](docs/WAVE-07.md) · [Local HTTP](standards/mcp_http.py) · [Registry roles](src/registry-access.mjs) · [Local role runtime](src/agent-runtime.mjs). No public deployment.
+
+## Wave 07 continuation
+[Evidence](docs/WAVE-07-CONTINUATION.md) · [Official test-suite pins](standards/upstream-suite.json) · [Native codegen](src/native-codegen.mjs) · [Liveness model](formal/ApprovalLiveness.cfg). New gates pending CI.

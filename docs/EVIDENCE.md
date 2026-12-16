@@ -19,3 +19,6 @@ See [Wave 03](WAVE-03.md). Prior Wave 2 results are in [PR evidence](https://git
 [Baseline acceptance and bounded implementation](WAVE-06.md). Exact Wave 05 CI passed; new-head test execution pending.
 ## Wave 07
 [Baseline and current scoped implementation](WAVE-07.md). Wave 06 CI passed; current-head acceptance pending.
+
+## Wave 07 continuation
+Baseline 49725897122 fully passed. [Evidence and scope](WAVE-07-CONTINUATION.md). New gates require exact-head CI.

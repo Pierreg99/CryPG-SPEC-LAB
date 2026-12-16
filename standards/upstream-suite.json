@@ -1,0 +1,11 @@
+{
+  "repository": "json-schema-org/JSON-Schema-Test-Suite",
+  "commit": "c03f61e290a7f2d36f31ec16d2570c391c594797",
+  "files": {
+    "type": "08eb4f41c01436c795d7663355819dc90fc2f304",
+    "const": "7a943a16860d675dcdde9cf92f07c52e6cab7ba6",
+    "required": "41a390767dbe796cef63324b106223c596db2981",
+    "contains": "0353a217671d7b4ad9792c9aa5363669702c7e34",
+    "if-then-else": "6f3f9d3d8f8afc154b72635c8fc09664876e19d9"
+  }
+}
