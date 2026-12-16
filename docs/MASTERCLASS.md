@@ -110,3 +110,10 @@ Use the Quickstart in README. Full standards courses, formal languages, hardware
 | 65 Lockfile integrity | Compare artifact SHA-256 and Git blob | Original-Lockfile und Git-Blob prüfen |
 | 66 Native consumers | Compile C++ and load the shared library from Python | C++ und Python gegen native Bibliothek testen |
 | 67 Accessibility | Test landmarks, keyboard activation and text contrast | Semantik, Tastatur und Kontrast prüfen |
+
+## Wave 11
+| Module | EN exercise | DE Übung |
+|---|---|---|
+| 68 Regex profile | Compare Unicode letters, digits and unsupported escapes | Unicode-Buchstaben und Profilgrenzen prüfen |
+| 69 Lock inventory | Check registry source and hash metadata | Quellen und Prüfsummenmetadaten prüfen |
+| 70 Native SDK | Reject invalid masks and verify ABI version | Ungültige Masken und ABI-Version prüfen |
