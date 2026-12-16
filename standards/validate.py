@@ -14,6 +14,7 @@ from openapi_spec_validator import validate as validate_openapi
 from graphql import build_schema, parse, validate as gql_validate, validate_schema
 from google.protobuf import descriptor_pb2, descriptor_pool, message_factory, json_format
 from protocols import asyncapi_document, mcp_definition, mcp_tool_arguments
+from regex_profile import normalize_patterns
 
 LIMIT = 1_048_576
 
@@ -72,11 +73,12 @@ def local_refs(node, depth=0, count=None, forbid_ids=False):
 def schema2020(schema, instance):
     local_refs(schema)
     # The default Registry has no external retrieval callback.
+    schema = normalize_patterns(schema)
     Draft202012Validator.check_schema(schema)
     errors = list(islice(Draft202012Validator(schema, registry=Registry()).iter_errors(instance), 51))
     return {"valid": not errors, "issues": [e.message[:500] for e in errors[:50]],
             "truncated": len(errors) > 50,
-            "scope": "Draft 2020-12; format annotations; local references only"}
+            "scope": "Draft 2020-12; format annotations; local references only; Python regex + exact Unicode Letter bridge"}
 
 def openapi(doc):
     local_refs(doc, forbid_ids=True)

@@ -26,6 +26,10 @@ def compatible(rule, version=2020):
 def main():
     total=0
     excluded=0
+    policy_blocked=0
+    expected_policy_blocks={('unevaluatedItems','unevaluatedItems with $dynamicRef (2020-12)'),
+                            ('unevaluatedProperties','unevaluatedProperties with $dynamicRef (2020)')}
+    seen_policy_blocks=set()
     for name,expected in PIN["files"].items():
         url=f'https://raw.githubusercontent.com/{PIN["repository"]}/{PIN["commit"]}/validation/tests/{name}.json'
         with urlopen(url,timeout=30) as response:
@@ -44,6 +48,22 @@ def main():
             if group.get("externalSchemas") or set(group.get("tags",[]))-{"format-annotation"}:
                 excluded+=len(group["tests"])
                 continue
+            key=(name,group["description"])
+            if key in expected_policy_blocks:
+                # The exact pinned cases use non-fragment references.
+                # Prove the existing no-external-reference policy rejects them.
+                for case in group["tests"]:
+                    try:
+                        schema2020(group["schema"],case["data"])
+                    except ValueError as exc:
+                        if str(exc)!="Only same-document references are allowed":
+                            raise
+                    else:
+                        raise AssertionError("Expected reference-policy rejection")
+                    policy_blocked+=1
+                seen_policy_blocks.add(key)
+                print(f"UPSTREAM POLICY_BLOCKED {name}: {group['description']} ({len(group['tests'])} cases)",flush=True)
+                continue
             for case in group["tests"]:
                 if not compatible(case.get("compatibility")):
                     excluded+=1
@@ -54,9 +74,11 @@ def main():
                 count+=1
         print(f"UPSTREAM {name}: {count} passed; blob {blob}",flush=True)
         total+=count
-    if total<100:
+    if seen_policy_blocks!=expected_policy_blocks:
+        raise AssertionError("Expected policy block fixtures missing")
+    if total<695:
         raise AssertionError("Unexpectedly low upstream test coverage")
-    print(f"UPSTREAM TOTAL: {total} passed, {excluded} excluded by dialect/profile",flush=True)
+    print(f"UPSTREAM TOTAL: {total} passed, {excluded} excluded by dialect/profile, {policy_blocked} explicitly policy-blocked",flush=True)
 
 if __name__=="__main__":
     main()

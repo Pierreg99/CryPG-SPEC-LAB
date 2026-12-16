@@ -47,6 +47,7 @@ jobs:
       - run: |
           python -m pip install --only-binary=:all: -r standards/requirements.lock.txt
           python -m pip check
+      - run: python scripts/check-desktop-lock.py
       - run: python standards/workflow_policy.py .github/workflows/ci.yml
       - run: python scripts/fetch-standard-schemas.py
       - run: python standards/run_upstream_suite.py
@@ -112,5 +113,6 @@ jobs:
           c++ -std=c++17 -Wall -Wextra -Werror -I rust/include rust/examples/capability_smoke.cpp -L rust/target/release -lcrypg_spec_native -o "$RUNNER_TEMP/capability-cpp"
           LD_LIBRARY_PATH="$PWD/rust/target/release" "$RUNNER_TEMP/capability-cpp"
           python3 rust/examples/capability_smoke.py rust/target/release/libcrypg_spec_native.so
+          python3 rust/examples/capability_sdk_smoke.py rust/target/release/libcrypg_spec_native.so
       - run: node scripts/native-codegen-smoke.mjs
       - run: bash scripts/formal-ci.sh
