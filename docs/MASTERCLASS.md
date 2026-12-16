@@ -117,3 +117,10 @@ Use the Quickstart in README. Full standards courses, formal languages, hardware
 | 68 Regex profile | Compare Unicode letters, digits and unsupported escapes | Unicode-Buchstaben und Profilgrenzen prüfen |
 | 69 Lock inventory | Check registry source and hash metadata | Quellen und Prüfsummenmetadaten prüfen |
 | 70 Native SDK | Reject invalid masks and verify ABI version | Ungültige Masken und ABI-Version prüfen |
+
+## Wave 12 / Security and platform gates
+| Module | EN exercise | DE Übung |
+|---|---|---|
+| 71 Portable SDK | Build on Windows/macOS and load native library | Native Bibliothek unter Windows/macOS laden |
+| 72 Advisory audit | Verify tool hash and database revision; inspect findings | Tool-Prüfsumme, Datenbankrevision und Befunde prüfen |
+| 73 Finite input | Reject overflowing and deeply nested JSON | Überlauf und tiefe JSON-Strukturen ablehnen |

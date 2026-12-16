@@ -30,3 +30,9 @@ Baseline 49725897122 fully passed. [Evidence and scope](WAVE-07-CONTINUATION.md)
 [Exact baseline and Cargo.lock provenance](WAVE-10.md). New locked replay pending.
 ## Wave 11
 [Failure fingerprint, fix and scope](WAVE-11.md). Exact-head replay required.
+
+## Wave 12
+[Wave 11 completed and staged acceptance gates](WAVE-12.md). New CI pending.
+
+## Wave 12 continuation
+See [verified Linux/macOS, RustSec and Windows checkout diagnosis](WAVE-12.md). Windows byte-preservation correction requires exact-head replay.

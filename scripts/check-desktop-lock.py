@@ -6,7 +6,10 @@ import tomllib
 
 path=Path(__file__).resolve().parents[1]/"studio-next/src-tauri/Cargo.lock"
 data=path.read_bytes()
-assert hashlib.sha256(data).hexdigest()=="d6ae6eb0eff358e24e5584af75297013a33afecb19e76068038c9d23871834a2"
+expected="d6ae6eb0eff358e24e5584af75297013a33afecb19e76068038c9d23871834a2"
+actual=hashlib.sha256(data).hexdigest()
+if actual!=expected:
+    raise SystemExit(f"Desktop lock byte mismatch: actual={actual}; bytes={len(data)}; CRLF={data.count(bytes([13,10]))}; expected={expected}. Check Git attributes; never normalize or regenerate the lock.")
 lock=tomllib.loads(data.decode("utf-8"))
 assert lock["version"]==4
 packages=lock["package"]

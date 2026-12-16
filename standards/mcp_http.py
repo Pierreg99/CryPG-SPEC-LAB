@@ -3,6 +3,7 @@ import hashlib
 import hmac
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from bounded_json import check_json, finite_float
 from mcp_stdio import VERSION, MAX_LINE, dispatch, checked_error, unique_pairs, reject_constant
 
 def create_server(token, port=0):
@@ -50,7 +51,7 @@ def create_server(token, port=0):
             try:
                 raw=self.rfile.read(size)
                 if len(raw)!=size: return self.reply(400)
-                doc=json.loads(raw.decode("utf-8"),object_pairs_hook=unique_pairs,parse_constant=reject_constant)
+                doc=check_json(json.loads(raw.decode("utf-8"),object_pairs_hook=unique_pairs,parse_constant=reject_constant,parse_float=finite_float))
             except (ValueError,UnicodeError,RecursionError,TimeoutError):
                 return self.reply(400)
             if isinstance(doc,dict) and "id" in doc:

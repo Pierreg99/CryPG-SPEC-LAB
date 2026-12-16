@@ -16,3 +16,8 @@ for y in range(height):
 path=root/"studio-next/src-tauri/icons/icon.png"
 path.parent.mkdir(parents=True,exist_ok=True)
 path.write_bytes(b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",width,height,8,6,0,0,0))+chunk(b"IDAT",zlib.compress(b"".join(rows)))+chunk(b"IEND",b""))
+
+# Windows resource compiler needs a valid ICO. Embed the deterministic PNG.
+png=path.read_bytes()
+ico=struct.pack("<HHH",0,1,1)+struct.pack("<BBBBHHII",width,height,0,0,1,32,len(png),22)+png
+path.with_suffix(".ico").write_bytes(ico)

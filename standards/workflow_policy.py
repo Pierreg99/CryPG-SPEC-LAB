@@ -31,13 +31,21 @@ def check_workflow(doc):
     concurrency=doc.get("concurrency")
     need(isinstance(concurrency,dict) and concurrency.get("cancel-in-progress") is True and isinstance(concurrency.get("group"),str) and "github.ref" in concurrency["group"],"Ref-scoped cancellation required")
     jobs=doc.get("jobs")
-    if not isinstance(jobs,dict) or not 1<=len(jobs)<=2:
-        return {"valid":False,"issues":issues+["Expected one or two bounded jobs"]}
+    if not isinstance(jobs,dict) or not 1<=len(jobs)<=4:
+        return {"valid":False,"issues":issues+["Expected bounded jobs"]}
+    portable={"desktop-windows":("windows-2025","checks"),
+              "desktop-macos":("macos-15",["checks","desktop-windows"])}
+    if len(jobs)>2 or set(jobs)&set(portable):
+        need(set(jobs)=={"checks","rust-wasm","desktop-windows","desktop-macos"},"Only exact staged cross-platform topology allowed")
     for name,job in jobs.items():
         if not isinstance(job,dict):
             issues.append(f"{name}: invalid job")
             continue
-        need(job.get("runs-on")=="ubuntu-24.04",f"{name}: runner must be pinned")
+        if name in portable:
+            runner,dependencies=portable[name]
+            need(job.get("runs-on")==runner and job.get("needs")==dependencies,f"{name}: platform or dependency gate mismatch")
+        else:
+            need(job.get("runs-on")=="ubuntu-24.04" and "needs" not in job,f"{name}: runner must be pinned")
         timeout=job.get("timeout-minutes")
         need(type(timeout) is int and 1<=timeout<=15,f"{name}: bounded timeout required")
         need(not any(k in job for k in ("permissions","strategy","uses","container","services","environment","continue-on-error")),f"{name}: unsupported job override")
