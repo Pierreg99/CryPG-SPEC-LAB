@@ -94,3 +94,12 @@ Use the Quickstart in README. Full standards courses, formal languages, hardware
 | 57 TypeScript | Compile generated type with expected negative cases | Generierten Typ mit Negativfällen kompilieren |
 | 58 Package | Install private tarball offline and import SDK | Privates Paket lokal installieren |
 | 59 Desktop | Build relative assets; check platform prerequisites | Desktop-Assets und Plattformvoraussetzungen prüfen |
+
+## Wave 09 / Acceptance engineering
+| Module | EN exercise | DE Übung |
+|---|---|---|
+| 60 Native desktop | Resolve Cargo lock, launch real WebKit window under Xvfb | Cargo-Lock auflösen und WebKit-Fenster starten |
+| 61 Evidence dashboard | Compare current and stale synthetic receipts | Aktuelle und veraltete Beispielbelege vergleichen |
+| 62 Rollback | Rehearse restore in isolated temporary directory | Isolierte Wiederherstellung mit Prüfsumme |
+| 63 HTTP security | Reject ambiguous singleton headers | Mehrdeutige HTTP-Header ablehnen |
+| 64 Official schema suite | Run expanded dialect-filtered pinned fixtures | Erweiterte offizielle Testfälle ausführen |

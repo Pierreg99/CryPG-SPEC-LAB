@@ -22,6 +22,7 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: node scripts/package-smoke.mjs
+      - run: node scripts/rollback-smoke.mjs
       - run: |
           npm install --prefix "$RUNNER_TEMP/spec-ts" --ignore-scripts --no-audit --no-fund --save-exact typescript@5.9.3
           node scripts/typescript-smoke.mjs "$RUNNER_TEMP/spec-ts/node_modules/typescript/lib/tsc.js"
@@ -57,6 +58,31 @@ jobs:
       - run: npm --prefix studio-next run build -- --mode desktop
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/browser-smoke.py
+      - name: Resolve native desktop lock
+        run: |
+          rustc --version
+          python scripts/desktop-icon.py
+          if [ ! -f studio-next/src-tauri/Cargo.lock ]; then cargo generate-lockfile --manifest-path studio-next/src-tauri/Cargo.toml; fi
+          sha256sum studio-next/src-tauri/Cargo.lock
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-cargo-lock
+          path: studio-next/src-tauri/Cargo.lock
+          if-no-files-found: error
+      - name: Install Linux native desktop prerequisites
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev xvfb xauth xdotool dbus-x11
+      - name: Build native Tauri with resolved lock
+        run: |
+          CARGO_BUILD_JOBS=2 CARGO_PROFILE_DEV_DEBUG=0 CARGO_INCREMENTAL=0 timeout 540s cargo build --locked --features custom-protocol --manifest-path studio-next/src-tauri/Cargo.toml
+      - run: bash scripts/desktop-smoke.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desktop-runtime-log
+          path: desktop-smoke.log
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         if: always()
         with:
