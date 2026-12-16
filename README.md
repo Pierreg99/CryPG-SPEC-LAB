@@ -1,8 +1,8 @@
 <div align="center">
 
-![CryPG SPEC-LAB](assets/spec-lab.svg)
+![Spec-OM specification engineering banner](assets/spec-lab.svg)
 
-# CRYPG SPEC-LAB
+# SPEC-OM · Specification Engineering
 **CRYO ULTRA FUSION · Specification Engineering · DE / EN**
 
 From explicit requirements to reproducible evidence. / Von Anforderungen zu überprüfbaren Nachweisen.
@@ -15,13 +15,23 @@ From explicit requirements to reproducible evidence. / Von Anforderungen zu übe
 
 </div>
 
+## Delivery cockpit / Projektsteuerung
+
+[![Roadmap — 100 phases](assets/cockpit/roadmap.svg)](docs/ROADMAP.md) [![Progress — evidence](assets/cockpit/progress.svg)](docs/PROGRESS.md) [![Plan — next gates](assets/cockpit/plan.svg)](docs/PLAN.md)
+
+[![Handoff — engineering](assets/cockpit/handoff.svg)](docs/HANDOFF.md) [![Handover — operations](assets/cockpit/handover.svg)](docs/HANDOVER.md) [![Evidence — CI logs](assets/cockpit/evidence.svg)](docs/EVIDENCE.md)
+
+[Roadmap](docs/ROADMAP.md) · [Progress](docs/PROGRESS.md) · [Plan](docs/PLAN.md) · [Handoff](docs/HANDOFF.md) · [Handover](docs/HANDOVER.md) · [Evidence](docs/EVIDENCE.md)
+
 ## Status / Lieferstatus
 
-| Verified previously | Source implemented | Open |
+| Verified scoped / Geprüft | Partial / Teilabnahme | Open / Offen |
 |---:|---:|---:|
 | 79/100 | 21/100 | 0/100 |
 
-V is prior verified scope, I is source/documentation pending acceptance, O is open. Current results: [PR #1](https://github.com/Pierreg99/CryPG-SPEC-LAB/pull/1). No production release.
+[![Specification CI](https://github.com/Pierreg99/Spec-OM/actions/workflows/ci.yml/badge.svg)](https://github.com/Pierreg99/Spec-OM/actions/workflows/ci.yml)
+
+Exact baseline: [8196fb0 · CI 49747594512](https://github.com/Pierreg99/Spec-OM/actions/runs/49747594512) — all four jobs passed. Linux Xvfb window/local page-load, Windows/macOS process/local page-load and native SDK gates verified within their documented scope. 84 Node, 50 Python, 990 official schema cases passed (216 excluded, 4 policy-blocked). See [Progress](docs/PROGRESS.md) for detailed receipts and scope. No production release.
 
 ## Engineering areas / Entwicklungsbereiche
 
@@ -37,7 +47,7 @@ V is prior verified scope, I is source/documentation pending acceptance, O is op
 | Architecture, security | ADR, threat model, role checks and policy gates |
 | Requirements, testing | Dependency graph, trace coverage, positive/negative tests |
 | SDK, CLI, Studio | ESM subpaths, local commands, static editor, Rust/WASM primitive |
-| Workflow, masterclass | CI jobs, roadmap, 20 bilingual learning modules |
+| Workflow, masterclass | CI jobs, roadmap, bilingual learning modules |
 
 ## Quickstart
 
@@ -89,14 +99,14 @@ flowchart TD
 
 ## Boundaries / Grenzen
 
-JSON Schema, OpenAPI, AsyncAPI and MCP remain limited subset/structural checks, not normative certification. No physical GPU/embedded attestation, real paid AI provider, multi-user authentication or full Rust engine. Tauri shell source is present; native acceptance pending. React/Monaco browser smoke is verified. TLC/Alloy models and adapters require actual trusted external tool execution. Native/WASM is a small compatibility primitive. Browser acceptance and release gates are separate. No automatic merge.
+JSON Schema, OpenAPI, AsyncAPI and MCP remain limited subset/structural checks, not normative certification. No physical GPU/embedded attestation, real paid AI provider, multi-user authentication or full Rust engine. Locked Tauri builds and scoped runtime smoke passed on Linux, Windows and macOS at the baseline above. Full native interaction and assistive-technology acceptance remain open. React/Monaco browser smoke is verified. TLC/Alloy models and adapters require actual trusted external tool execution. Native/WASM is a small compatibility primitive. Browser acceptance and release gates are separate. No automatic merge.
 
 ## Wave 03 — Standards and Studio Next
 - [Standards engine](standards/): Draft 2020-12, OpenAPI document validation, GraphQL SDL/query, restricted YAML, XSD 1.0, Protobuf descriptor roundtrip.
 - [Studio Next](studio-next/): React/Monaco local editor. Install `npm --prefix studio-next ci --ignore-scripts`, build `npm --prefix studio-next run build`, serve repository root on loopback and open `/studio-next/dist/`.
 - [Formal verification](formal/): TLC and Alloy actual checker script with expected counterexamples. Review [security boundaries](docs/WAVE-03.md) before running.
 - `node src/cli.mjs schema-diff OLD NEW`: conservative subset comparison, unknown means review. Rust/WASM capability ABI v1, not a full native spec engine.
-- CI acceptance and resolved dependency artifacts are linked in [PR #1](https://github.com/Pierreg99/CryPG-SPEC-LAB/pull/1). No claims of complete standard certification or production deployment.
+- CI acceptance and resolved dependency artifacts are linked in [PR #1](https://github.com/Pierreg99/Spec-OM/pull/1). No claims of complete standard certification or production deployment.
 
 ## Wave 04 — Protocol and supply-chain lab
 [Wave 04 evidence](docs/WAVE-04.md) · [Official schema pins](standards/schema-sources.json) · [C ABI](rust/include/spec_lab.h) · [Python version lock](standards/requirements.lock.txt). Full normative conformance and release remain evidence-gated.
@@ -120,4 +130,4 @@ Wave 04 npm replay: [committed lock](studio-next/package-lock.json) · [CI evide
 [Evidence](docs/WAVE-11.md) · [Unicode regex profile](standards/regex_profile.py) · [Native Python SDK](rust/python/spec_lab.py). Locked desktop replay remains evidence-gated.
 
 ## Wave 12 — staged platform and security acceptance
-[Evidence](docs/WAVE-12.md) · [RustSec gate](scripts/rustsec-audit.py) · [Portable native smoke](scripts/portable-native-smoke.py). Linux locked replay verified; Windows/macOS and advisory audit pending current CI.
+[Evidence](docs/WAVE-12.md) · [RustSec gate](scripts/rustsec-audit.py) · [Portable native smoke](scripts/portable-native-smoke.py). Historical Wave 12 gates now have a successful exact-main replay; see Progress for current baseline and limitations.

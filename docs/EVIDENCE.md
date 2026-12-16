@@ -36,3 +36,6 @@ Baseline 49725897122 fully passed. [Evidence and scope](WAVE-07-CONTINUATION.md)
 
 ## Wave 12 continuation
 See [verified Linux/macOS, RustSec and Windows checkout diagnosis](WAVE-12.md). Windows byte-preservation correction requires exact-head replay.
+
+## Documentation cockpit baseline
+[Exact main CI 49747594512](https://github.com/Pierreg99/Spec-OM/actions/runs/49747594512) at `8196fb0acedf1ffa1390bb081fe975dba332f561`: all four jobs passed. See [Progress](PROGRESS.md) for per-job receipts and [Plan](PLAN.md) for remaining phases. Current documentation commit requires its own CI and renderer review.
