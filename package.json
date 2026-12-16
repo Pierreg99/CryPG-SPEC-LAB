@@ -20,7 +20,9 @@
     "./compatibility": "./src/compatibility.mjs",
     "./wasm": "./src/wasm-sdk.mjs",
     "./architecture": "./src/architecture.mjs",
-    "./evaluation": "./src/evaluation.mjs"
+    "./evaluation": "./src/evaluation.mjs",
+    "./registry-access": "./src/registry-access.mjs",
+    "./agent-runtime": "./src/agent-runtime.mjs"
   },
   "scripts": {
     "test": "node --test",

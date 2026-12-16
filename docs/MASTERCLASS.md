@@ -66,3 +66,11 @@ Use the Quickstart in README. Full standards courses, formal languages, hardware
 | 41 Draft evaluation | Change draft text and falsely mark accepted | Veränderten Entwurf und falsche Abnahme erkennen |
 | 42 Workflow policy | Reject elevated permissions and unbounded runner | Überhöhte Rechte und fehlende Limits erkennen |
 | 43 Property tests | Replay deterministic seeds | Reproduzierbare Zufallsfälle prüfen |
+
+## Wave 07 / Local runtime security
+| Module | EN exercise | DE Übung |
+|---|---|---|
+| 44 HTTP | Test authenticated loopback requests and wrong Host | Loopback-Anfrage und falschen Host prüfen |
+| 45 Registry roles | Reader denied write, writer creates version | Leser-/Schreiberrechte prüfen |
+| 46 Agent roles | Run approved local mission with step budget | Lokale Rollen mit Schrittbudget ausführen |
+| 47 Schema dialect | Test prefixItems, contains, dynamicRef | Dialektmerkmale und lokale Referenzen prüfen |

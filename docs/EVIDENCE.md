@@ -17,3 +17,5 @@ See [Wave 03](WAVE-03.md). Prior Wave 2 results are in [PR evidence](https://git
 [Wave 04 closure and Wave 05 scope](WAVE-05.md). Browser and native/formal jobs of a2b7163 passed. New protocol integration tests require new-head CI.
 ## Wave 06
 [Baseline acceptance and bounded implementation](WAVE-06.md). Exact Wave 05 CI passed; new-head test execution pending.
+## Wave 07
+[Baseline and current scoped implementation](WAVE-07.md). Wave 06 CI passed; current-head acceptance pending.

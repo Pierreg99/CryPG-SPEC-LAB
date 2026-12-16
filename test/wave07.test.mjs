@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {SqliteRegistry} from '../src/persistent.mjs';
+import {registryAccess} from '../src/registry-access.mjs';
+import {runLocalMission} from '../src/agent-runtime.mjs';
+const a='a'.repeat(40),b='b'.repeat(40);
+const spec={id:'role-test',version:'1.0.0',requirements:[{id:'REQ-1',text:'Test',acceptance:'Check'}]};
+test('authenticated registry role gate uses actual SQLite',()=>{const db=new SqliteRegistry(':memory:');try{const r=registryAccess(db,[{id:'r',role:'reader',token:a},{id:'w',role:'writer',token:b}]);assert.throws(()=>r.add(a,spec),/Forbidden/);assert.throws(()=>r.get('bad',spec.id,spec.version),/Unauthorized/);assert.equal(r.add(b,spec),'role-test@1.0.0');assert.deepEqual(r.get(a,spec.id,spec.version),spec);assert.equal(r.list(a).length,1)}finally{db.close()}});
+test('duplicate tokens and unknown roles fail closed',()=>{assert.throws(()=>registryAccess({},[{id:'r',role:'reader',token:a},{id:'w',role:'writer',token:a}]));assert.throws(()=>registryAccess({},[{id:'r',role:'admin',token:a}]))});
+test('mission requires approval and bounded steps',()=>{assert.throws(()=>runLocalMission({lines:['x']}));const r=runLocalMission({lines:['x'],approved:true,maxSteps:1});assert.equal(r.status,'BLOCKED');assert.equal(r.receipts.length,1);assert.equal(r.spentMicros,0)});
+test('three deterministic roles execute without claiming external agents',()=>{const r=runLocalMission({lines:['x'],approved:true});assert.equal(r.status,'REVIEW_REQUIRED');assert.equal(r.receipts.length,3);assert.equal(r.externalCalls,0)});
+test('unsafe finite model prevents mission acceptance',()=>{const r=runLocalMission({lines:['x'],approved:true,model:{states:['a'],initial:'a',transitions:[],forbidden:['a']}});assert.equal(r.status,'REJECTED')});
