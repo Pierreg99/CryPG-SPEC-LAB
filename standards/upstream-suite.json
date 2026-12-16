@@ -26,6 +26,12 @@
     "oneOf": "3fafa8f4b476718a4b93e8fcc19dcc13b1e9f92d",
     "properties": "82f110cfdbe74cb3ca614fbfb7008922391e0c42",
     "propertyNames": "422c9138f645fbb084ad1665c92286263b9bb2e9",
-    "uniqueItems": "814acb8b6604df42c993b0ddb5409a25e944aa4a"
+    "uniqueItems": "814acb8b6604df42c993b0ddb5409a25e944aa4a",
+    "items": "d205740fa63599811aaa719952eaf11696b55255",
+    "multipleOf": "f1902ee7cbd31d0f6ee67a7a7bc2b773132f474b",
+    "pattern": "66166008542f2015cdc69103d8da8e8a7350dcfa",
+    "patternProperties": "e28df447edbb6319bc596a2af9caa7a2e378b5e9",
+    "unevaluatedItems": "4eabff7199d14e9588d9ab41e41b5cfe078d0105",
+    "unevaluatedProperties": "0658c63371a01e20d7e9c06708efb0985dbbad33"
   }
 }

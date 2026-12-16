@@ -103,3 +103,10 @@ Use the Quickstart in README. Full standards courses, formal languages, hardware
 | 62 Rollback | Rehearse restore in isolated temporary directory | Isolierte Wiederherstellung mit Prüfsumme |
 | 63 HTTP security | Reject ambiguous singleton headers | Mehrdeutige HTTP-Header ablehnen |
 | 64 Official schema suite | Run expanded dialect-filtered pinned fixtures | Erweiterte offizielle Testfälle ausführen |
+
+## Wave 10 / Reproducible delivery
+| Module | EN exercise | DE Übung |
+|---|---|---|
+| 65 Lockfile integrity | Compare artifact SHA-256 and Git blob | Original-Lockfile und Git-Blob prüfen |
+| 66 Native consumers | Compile C++ and load the shared library from Python | C++ und Python gegen native Bibliothek testen |
+| 67 Accessibility | Test landmarks, keyboard activation and text contrast | Semantik, Tastatur und Kontrast prüfen |
